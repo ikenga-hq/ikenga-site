@@ -47,17 +47,20 @@ Every script except Lighthouse takes `--self-test`, which proves the check fails
 
 ```
 src/
-├── pages/
-│   └── index.astro                  → /            marketing landing
+├── pages/                           marketing pages: /, /pricing, /teams, /security, /packages/*
+├── data/truth/                      the feature, glossary, engine and plan data every claim is read from
 └── content/docs/docs/               (the inner "docs" is part of the URL prefix)
     ├── index.mdx                    → /docs/
-    ├── getting-started.mdx          → /docs/getting-started
-    ├── pkgs/index.mdx               → /docs/pkgs
-    ├── engines/index.mdx            → /docs/engines
-    └── mcp-iyke.mdx                 → /docs/mcp-iyke
+    ├── use/                         → /docs/use/*        install, first launch, workspace tour, engines, Studio, Groundwork
+    ├── build/                       → /docs/build/*      what you can build, first app, the manifest
+    ├── reference/                   → /docs/reference/*  glossary and catalogue pages
+    ├── operate/                     → /docs/operate/     running a server
+    └── contribute/                  → /docs/contribute/
 ```
 
-Add marketing pages under `src/pages/`. Add docs under `src/content/docs/docs/` and they show up in the Starlight sidebar automatically (configured in `astro.config.mjs`).
+Add marketing pages under `src/pages/`. Add docs under `src/content/docs/docs/`, list a new page in the sidebar in `astro.config.mjs` (the Studio, Groundwork and Catalogue groups fill themselves), and add its path to `scripts/routes.txt`.
+
+After a new Ikenga release, refresh `src/data/truth/*.json`, the stamp in `src/data/truth-asof.json`, `src/data/registry-snapshot.json` and the fallback tag in `src/lib/release.ts`, then run `node scripts/verify-truth.mjs`.
 
 ## Deploy
 

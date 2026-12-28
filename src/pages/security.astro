@@ -61,6 +61,21 @@ const DESKTOP = [
 		what: 'Keys stay in an encrypted vault that locks itself when idle.',
 	},
 	{ id: 'security.app-lock', name: 'App lock', what: 'Lock Ikenga when you step away, with a PIN or your passphrase.' },
+	{
+		id: 'ngwa.isolation',
+		name: 'App isolation',
+		what: 'An app\'s page runs on its own. It reaches Ikenga only through the functions made for apps, and only the database tables it declares.',
+	},
+	{
+		id: 'security.permission-rules',
+		name: 'Permission rules',
+		what: 'See what Claude Code never asks about and what it always refuses, and which settings file each rule is in. "Always for this project" covers only the exact request.',
+	},
+	{
+		id: 'terminal.permission-inbox',
+		name: 'Permission requests',
+		what: 'Answer an agent\'s permission requests from one place. A request nobody answers is never allowed for you.',
+	},
 ];
 const SERVER = [
 	{
@@ -87,6 +102,11 @@ const SERVER = [
 		id: 'access.audit-log',
 		name: 'Audit log',
 		what: 'Sign-ins, pairings, grants, revokes, role changes, approvals and dispatches go into a hash-chained log you can verify and export.',
+	},
+	{
+		id: 'access.file-links',
+		name: 'Outside links to a file',
+		what: 'Off unless you turn it on. A link can carry a passcode and an end date, every open is recorded, and you can revoke it.',
 	},
 ];
 const NEXT = [
@@ -144,10 +164,10 @@ const EXPLORING = [
 	<section class="sec" id="server" data-ctx="get" aria-labelledby="h-server">
 		<div class="h2-row"><h2 id="h-server">Controls on a server you run.</h2></div>
 		<p>
-			These controls need a multi-user server, which you build and run yourself on a Linux host. It is not part of the
+			These controls need a multi-user server, which you install and run yourself on a Linux host. It is not part of the
 			desktop download. Each one is in beta.
 		</p>
-		<FeatureRows items={SERVER} where="On a server you build and run yourself." label="Controls on a server you run" />
+		<FeatureRows items={SERVER} where="On a server you install and run yourself." label="Controls on a server you run" />
 	</section>
 
 	<section class="sec" id="installers" data-ctx="get" aria-labelledby="h-installers">

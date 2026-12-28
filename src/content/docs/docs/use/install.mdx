@@ -13,8 +13,8 @@ curl -fsSL https://ikenga.dev/install.sh | sh
 
 The script detects your OS and architecture, downloads the matching artifact from the latest GitHub Release, and installs it:
 
-- **macOS** — mounts the universal `.dmg` (**~40 MB**) and copies `Ikenga.app` into `/Applications`. Ikenga is not yet code-signed, so if macOS shows a Gatekeeper warning the first time you open it, the script prints how to open it anyway (right-click → Open, or System Settings → Privacy & Security → Open Anyway).
-- **Linux** — defaults to the system-wide `.deb` (**~22 MB**) when `dpkg` is present, printing the single `sudo apt-get install` line to paste; otherwise it installs the no-sudo AppImage (**~110 MB**) to `~/.local/bin/ikenga` and makes it executable. Force either with `IKENGA_FORMAT=deb` or `IKENGA_FORMAT=appimage`. Both download from GitHub's release CDN, which can run slowly — **give the transfer a minute or two before assuming it stalled.**
+- **macOS** — mounts the universal `.dmg` (**~45 MB**) and copies `Ikenga.app` into `/Applications`. Ikenga is not yet code-signed, so if macOS shows a Gatekeeper warning the first time you open it, the script prints how to open it anyway (right-click → Open, or System Settings → Privacy & Security → Open Anyway).
+- **Linux** — defaults to the system-wide `.deb` (**~25 MB**) when `dpkg` is present, printing the single `sudo apt-get install` line to paste; otherwise it installs the no-sudo AppImage (**~110 MB**) to `~/.local/bin/ikenga` and makes it executable. Force either with `IKENGA_FORMAT=deb` or `IKENGA_FORMAT=appimage`. Both download from GitHub's release CDN, which can run slowly — **give the transfer a minute or two before assuming it stalled.**
 
 ### macOS — Apple Silicon and Intel
 
@@ -37,11 +37,11 @@ If you'd rather not pipe a script straight into your shell, you don't have to.
 
 ## Server (Linux, beta)
 
-From 0.19.4, each release also attaches the headless server for Linux: `ikenga-server_<version>_linux_amd64.tar.gz` and `_arm64.tar.gz`, each with a `.sigstore.json` bundle and listed in `SHA256SUMS.txt`. Check a download with `sha256sum -c SHA256SUMS.txt --ignore-missing` and `gh attestation verify <file> --repo ikenga-hq/ikenga`. The tarball holds `bin/ikenga-server`, the web app in `dist/` and the systemd units; setup steps are in the server README in the [ikenga repository](https://github.com/ikenga-hq/ikenga/tree/main/scripts/server). The server is beta: you install and run it yourself, and pairing a phone needs HTTPS in front.
+From 0.19.4, each release also attaches the headless server for Linux: `ikenga-server_<version>_linux_amd64.tar.gz` and `_arm64.tar.gz`, each with a `.sigstore.json` bundle and listed in `SHA256SUMS.txt`. Check a download with `sha256sum -c SHA256SUMS.txt --ignore-missing` and `gh attestation verify <file> --repo ikenga-hq/ikenga`. The tarball holds `bin/ikenga-server`, `bin/chi-runner` (from 0.26.7), the web app in `dist/` and the systemd units. **[Running an Ikenga server](/docs/operate/)** has the setup steps. The server is beta: you install and run it yourself, and pairing a phone needs HTTPS in front.
 
 ## Windows
 
-Download the `.exe` installer (**~17 MB**) directly from the [latest release](https://github.com/ikenga-hq/ikenga/releases/latest). The installer is not yet code-signed, so Windows shows a first-run warning.
+Download the `.exe` installer (**~20 MB**) directly from the [latest release](https://github.com/ikenga-hq/ikenga/releases/latest). The installer is not yet code-signed, so Windows shows a first-run warning.
 
 ## Environment overrides
 
@@ -50,7 +50,7 @@ The install script honours five environment variables:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `IKENGA_VERSION` | `latest` | Pin a specific release tag (e.g. `<version>`). |
-| `IKENGA_FORMAT` | `deb` if `dpkg` present, else `appimage` | Linux installer format. `deb` is the smaller (~22 MB) system-wide install (needs sudo); `appimage` is the larger (~110 MB) no-sudo portable build. |
+| `IKENGA_FORMAT` | `deb` if `dpkg` present, else `appimage` | Linux installer format. `deb` is the smaller (~25 MB) system-wide install (needs sudo); `appimage` is the larger (~110 MB) no-sudo portable build. |
 | `IKENGA_INSTALL_DIR` | `~/.local/bin` | Linux portable (AppImage) install location. Ignored when `IKENGA_FORMAT=deb`. |
 | `IKENGA_REPO` | `ikenga-hq/ikenga` | Source repository. |
 | `IKENGA_SILENT` | `0` | Windows: set to `1` to run the NSIS installer silently (`/S`) with no UI. |
@@ -68,4 +68,4 @@ Ikenga fetches the [Bun](https://bun.sh) runtime it needs in the background on f
 
 ## Next
 
-- **[Your first launch →](/docs/use/first-launch/)** — the setup wizard, step by step, and what to do after it.
+- **[Your first launch →](/docs/use/first-launch/)** — the first-run page, and what to do after it.

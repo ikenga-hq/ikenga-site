@@ -12,7 +12,7 @@
 export const RELEASE_REPO = 'ikenga-hq/ikenga';
 export const RELEASES_URL = `https://github.com/${RELEASE_REPO}/releases/latest`;
 
-const FALLBACK = { tag: 'v0.19.1', date: '2026-10-03', checksums: true };
+const FALLBACK = { tag: 'v0.43.0', date: '2026-12-27', checksums: true };
 
 /** The checksum file attached to each release from 0.19.1 on. */
 export const CHECKSUM_FILE = 'SHA256SUMS.txt';

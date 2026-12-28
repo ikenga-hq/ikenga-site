@@ -4,14 +4,16 @@
     "plain": "desktop workspace for coding agents",
     "lore": "personal seat of strength",
     "definition": "The desktop app that gives Claude Code and other coding agents a home: your projects, agents, skills and tools together in one workspace on your own machine. It is open source (Apache-2.0).",
-    "avoid": ["PA Desktop"],
+    "avoid": [
+      "PA Desktop"
+    ],
     "shell_ui_status": "matches"
   },
   {
     "term": "Obi",
     "plain": "project home",
     "lore": "meeting house, home",
-    "definition": "The lore name for a project's home view. Copy uses it on the story page only; everywhere else it says \"project home\" or \"dashboard\". The shipped app still says \"Obi\" on first run and on the project dashboard, so a walkthrough of those screens quotes the button as it reads.",
+    "definition": "The lore name for a project's home view. Copy uses it on the story page only; everywhere else it says \"project home\" or \"Home\". The shipped app still says \"Obi\" on the widget canvas behind Customize.",
     "avoid": [],
     "shell_ui_status": "matches"
   },
@@ -19,16 +21,20 @@
     "term": "Chi",
     "plain": "agent companion",
     "lore": "personal god, destiny-driver",
-    "definition": "Your agent companion: where you hand work to Claude Code or another engine, approve what it asks to do, and watch what it costs. Chi lives in the Companion panel. Agent sessions can be held in named seats, and a session with no seat is listed as unseated.",
-    "avoid": ["Chi adapter"],
-    "shell_ui_status": "pr-needed",
-    "shell_label": "Chi — your engine session"
+    "definition": "Your agent companion: where you hand work to Claude Code or another engine, approve what it asks to do, and watch what it costs. Chi lists your sessions by urgency (Needs you, Working, Quiet) and shows one at a time in detail. Agent sessions can be held in named seats, and a session with no seat is listed as unseated.",
+    "avoid": [
+      "Chi adapter"
+    ],
+    "shell_ui_status": "matches"
   },
   {
     "term": "Companion",
     "plain": "the panel for Chi",
     "definition": "The side panel for Chi. It has a dispatch bar, your seats, permission cards, a cost meter and a tool feed. It sends work to agents and shows what they ask and cost, rather than holding a conversation.",
-    "avoid": ["chat panel", "chat window"],
+    "avoid": [
+      "chat panel",
+      "chat window"
+    ],
     "shell_ui_status": "matches"
   },
   {
@@ -41,7 +47,7 @@
   {
     "term": "Session",
     "plain": "one agent run",
-    "definition": "One conversation or run with an engine. A session can sit in a seat; a session with no seat is unseated.",
+    "definition": "One conversation or run with an engine. A session can run in a terminal or, when conversations are turned on, as a conversation you can read and continue on another device. A session can sit in a seat; a session with no seat is unseated.",
     "avoid": [],
     "shell_ui_status": "matches"
   },
@@ -49,10 +55,9 @@
     "term": "Ngwa",
     "plain": "store",
     "lore": "equipment",
-    "definition": "The store: one place to browse, install and manage everything Ikenga can use, which is apps, tools, skills, agents, commands, hooks and engines. It includes an Installed list, a Store and a Health page.",
+    "definition": "The store: one place to browse, install and manage everything Ikenga can use, which is apps, tools, skills, agents, commands, hooks and engines. It is one list, with what needs attention on top; the Store, filters and a System check are in its sidebar. In the Project sidebar, a project's own Ngwa items are listed under \"Equipment\".",
     "avoid": [],
-    "shell_ui_status": "pr-needed",
-    "shell_label": "Ngwa — your equipment"
+    "shell_ui_status": "matches"
   },
   {
     "term": "Ọba",
@@ -166,13 +171,15 @@
     "term": "Project",
     "plain": "project folder",
     "definition": "A folder, usually a git repository, that you have added to Ikenga. Files, artifacts, sessions, seats, todos and project-scoped Ngwa items belong to the active project, and the Explorer always shows it.",
-    "avoid": ["commission a project"],
+    "avoid": [
+      "commission a project"
+    ],
     "shell_ui_status": "matches"
   },
   {
     "term": "Explorer",
     "plain": "project sidebar",
-    "definition": "The sidebar for the active project: its files, artifacts, sessions, Ngwa items, automations, todos and scratchpads in one tree.",
+    "definition": "The sidebar for the active project. Its sections are Files, Sessions, Artifacts, To-dos, Scratchpads, Automations, Equipment and Views, and one search on top finds files, folders and sessions.",
     "avoid": [],
     "shell_ui_status": "matches"
   },
@@ -187,7 +194,9 @@
     "term": "Artifact grid",
     "plain": "artifact browser",
     "definition": "The surface for browsing, comparing and reviewing artifacts. It has three views: a grid, a loupe for one artifact, and a compare view for two side by side. \"Studio\" on its own always means the Studio app.",
-    "avoid": ["Studio grid"],
+    "avoid": [
+      "Studio grid"
+    ],
     "shell_ui_status": "pr-needed",
     "shell_label": "Artifact Studio"
   },
@@ -217,7 +226,9 @@
     "term": "Member",
     "plain": "person on a shared server",
     "definition": "A human who has an account on an Ikenga server, with the role Owner, Operator, Reviewer or Guest. A plan that counts people counts members, meaning Owners and Operators; Reviewers and time-boxed Guests are not counted. A member is not a seat, which is an agent slot.",
-    "avoid": ["billed seat"],
+    "avoid": [
+      "billed seat"
+    ],
     "shell_ui_status": "matches"
   },
   {

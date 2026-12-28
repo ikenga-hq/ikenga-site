@@ -21,14 +21,16 @@ Requires the Ikenga shell. [Install the shell →](/docs/use/install/)
 | --- | --- |
 | **Package** | `@ikenga/pkg-tasks` (`com.ikenga.tasks`) |
 | **Archetype** | UI iframe (`kind: embedded`) — a panel in the shell's **Ops** section |
-| **Storage** | Local **SQLite** (`ikenga.local`), table `tasks` |
+| **Storage** | Local **SQLite** (`ikenga.local`), tables `tasks`, `task_events` and `task_signals` |
 | **Network** | `https://esm.sh` only (module CDN) |
 
 As of **v0.4.0**, Tasks is **SQLite-only** — the earlier Supabase dependency was dropped, so your tasks live entirely on your machine. Nothing is uploaded to be useful.
 
+From **v0.9.0** a first run starts empty: "Me" is the person Ikenga reports as the current user, no agents are listed until a roster is provided, and every view says "No tasks yet" with a New task button. From **v0.9.2** the libraries it needs ship inside the package, so Tasks opens without a network connection.
+
 ## Permissions
 
-Tasks asks for the minimum: SQLite access to the `tasks` table and network to the module CDN. No filesystem write, no shell execution, no secrets — so it **auto-trusts** on install.
+Tasks asks for the minimum: SQLite access to its own three tables, network to the module CDN, and the engine for the actions that ask an agent. No filesystem write, no shell execution, no secrets — so it **auto-trusts** on install.
 
 ## See also
 

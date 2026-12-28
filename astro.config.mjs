@@ -43,7 +43,7 @@ export default defineConfig({
 							label: 'Get started',
 							items: ['docs/use/install', 'docs/use/first-launch', 'docs/use/offline-install'],
 						},
-						{ label: 'Your workspace', items: ['docs/use/engines'] },
+						{ label: 'Your workspace', items: ['docs/use/workspace', 'docs/use/engines'] },
 						{ label: 'Studio', autogenerate: { directory: 'docs/use/studio' } },
 						{ label: 'Groundwork', autogenerate: { directory: 'docs/use/groundwork' } },
 					],

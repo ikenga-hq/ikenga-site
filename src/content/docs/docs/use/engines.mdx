@@ -3,6 +3,9 @@ title: Engines
 description: Pluggable AI adapters — the agent engine. The default ships as a pkg so it updates independently of the shell.
 ---
 
+import FeatureStatus from '../../../../components/docs/FeatureStatus.astro';
+import EngineTiers from '../../../../components/docs/EngineTiers.astro';
+
 An **engine** is the AI backend that drives the workspace. Ikenga is **engine-optional**: the shell boots and runs the kernel without one, and engines are installed as pkgs alongside everything else. The default engine ships as a pkg precisely so it can update independently of the shell binary.
 
 The chat layer is **multi-engine**. Any number of engines can be installed side by side, and the frontend sees **one wire** regardless of which one is running — engine swaps are invisible above the kernel boundary.
@@ -47,23 +50,63 @@ An engine pkg declares an `engine` block in its manifest:
 ```
 
 - **`capabilities`** is a superset matrix every adapter must answer — `streaming`, `toolUse`, `thinking`, `artifacts`, `fileAttachments`, `imageInput`, `slashCommands`, `modelSwitching`, `promptCaching`, `agenticTools`, `mcp`, `sessionResume`. Set the ones you implement to `true`, the rest to `false`. The chat UI reads these to enable or disable features per engine, so a flag you claim but don't implement will silently break that feature.
-- **`onboarding`** is surfaced by the first-run wizard. `requiredVaultKeys` are looked up in the encrypted vault; `authCommand` is a copy-to-clipboard hint — the shell does not run it for you.
+- **`onboarding`** is surfaced by the first-run page and by Settings, Engines. `requiredVaultKeys` are looked up in the encrypted vault; `authCommand` is a copy-to-clipboard hint — the shell does not run it for you.
 
 ## Available engines
 
-| Engine | Status | Auth | Resume |
-| --- | --- | --- | --- |
-| **Claude Code** | **Default — fully wired.** The shell spawns your local `claude` CLI and translates its streaming output. | `claude login` or `ANTHROPIC_API_KEY` | `claude --resume <id>` |
-| **Codex** | Pluggable adapter. Stream-parses `codex exec --json` into the shell's normalized envelopes. | `codex login` or `OPENAI_API_KEY` | `codex resume` |
-| **noop** | Reference adapter. Returns canned responses — useful for tests and demos and as the minimum viable engine manifest. | — | — |
+Ikenga lists these engines today, by how ready each one is:
 
-Every engine requires its CLI on your `$PATH`.
+<EngineTiers />
+
+| Engine | Sign-in |
+| --- | --- |
+| **Claude Code** (the default) | `claude login` or `ANTHROPIC_API_KEY` |
+| **Codex** | `codex login` or `OPENAI_API_KEY` |
+| **OpenRouter** | `OPENROUTER_API_KEY` |
+| **Antigravity** | `GEMINI_API_KEY`, with the `agy` command-line tool |
+| **OpenCode** | `opencode /init` |
+| **Pi** | `pi /login` |
+
+Every engine except OpenRouter, which talks to its service directly, needs its command-line tool on your `$PATH`. Each uses your own install, sign-in or key. Ikenga includes no model access.
+
+<FeatureStatus id="engines.claude-code" />
+<FeatureStatus id="engines.codex" />
+<FeatureStatus id="engines.openrouter" />
+<FeatureStatus id="engines.antigravity" />
+<FeatureStatus id="engines.opencode" />
+<FeatureStatus id="engines.pi" />
+
+The `noop` engine is a reference adapter that returns canned responses. It is useful for tests and as the smallest engine manifest.
+
+## Which Claude model a session starts on
+
+Unless you pick a model, Ikenga starts Claude Code on **Claude Sonnet 5.6** for Chi and for terminals, and on **Claude Opus 5.6** for a plan session ("Claude terminal (plan)" in the new-tab menu). A model you picked yourself is left as it is, and other engines use their own defaults.
+
+Builders can read the same defaults: `@ikenga/contract` (0.22.0 and later) exports a Claude model catalogue with ids, context windows and prices, and `defaultModelFor(role)` for the `chi`, `pane` and `plan` roles.
+
+## Conversations
+
+With conversations turned on in **Settings, Engines**, you can read and continue a session as a conversation instead of in a terminal, on the desktop and on a paired phone. Conversations run on Claude Code, OpenCode and Codex. In a conversation these engines ask before they run commands or edit files, whatever rules you saved in the engine itself.
+
+<FeatureStatus id="chi.conversations" />
+
+## Permission requests in a terminal
+
+In a terminal, Ikenga's permission cards work with Claude Code. Other engines apply their own rules there. In **Settings, Terminal**, "Claude terminals" is either "Works without asking" or "Asks first".
+
+<FeatureStatus id="terminal.permission-inbox" />
 
 ## Per-turn engine and model
 
 A chat thread is created with one engine, and that stays pinned to the thread. But the composer lets you swap the engine and model **per turn** — a single send can be routed to a different engine without changing the thread. The picker is a two-level Engine → Model popover.
 
 For not-yet-installed engines, onboarding metadata is mirrored on the frontend, so the auth surface can guide you through setting up an engine before you've added its pkg.
+
+## On Windows
+
+An engine can run on Windows itself or inside WSL. Ikenga uses the WSL distribution you set in Settings, Engines. When WSL cannot be asked, an engine reads "WSL unavailable" with the reason, not "not installed".
+
+<FeatureStatus id="terminal.wsl-health" />
 
 ## Where to go next
 

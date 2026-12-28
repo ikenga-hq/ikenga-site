@@ -36,8 +36,8 @@ const MANAGED = { exportBusinessDays: 5, deleteDays: 30 };
 		people you would trust with all of it.
 	</li>
 	<li>
-		Back up the server's key separately from the server. A lost key cannot be recreated, and there is no command to
-		rotate it yet.
+		Back up the server's key separately from the server. A lost key cannot be recreated. You can rotate it with the
+		server's <code>secrets rotate-kek</code> command.
 	</li>
 	<li>
 		The audit log records sign-ins, pairings, role changes, approvals and dispatches in a hash chain you can verify and

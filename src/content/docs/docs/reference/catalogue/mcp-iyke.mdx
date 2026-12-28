@@ -36,6 +36,14 @@ Because the bridge runs *inside* the running shell, the model acts on the real, 
 | **`iyke` CLI** | Terminal and shell-script control of a running shell. Driving dev loops, smoke tests, one-off automation. |
 | **`mcp-iyke`** | Letting an MCP-capable model control the shell as tools — the agent inspects and drives its own workspace. |
 
+## Newer `iyke` commands
+
+- `iyke project list` and `iyke project create <folder>` list and register projects. `create` is safe to run again for a folder that is already a project.
+- `iyke seat ls` and `iyke seat create <name> --engine <engine>` work with named seats.
+- An agent can ask for a folder to be opened to it. Ikenga shows you an Allow or Deny prompt, and nothing is added unless you allow it. An agent cannot press Allow.
+
+Since Ikenga 0.33 and 0.34, an agent that drives the app through the bridge cannot press a button that ends a session, discards unsaved work or commits, and it cannot type into a plain shell. Only a person can.
+
 ## Where to go next
 
 - **[What you can build →](/docs/build/archetypes/)** — how MCP-server pkgs are declared and supervised.

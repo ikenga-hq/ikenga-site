@@ -36,6 +36,6 @@ Traceable identifiers thread `01-plan` → `05-tracking` → `09-orchestration` 
 | Gap | `G-NN` | a review finding folded into a Round |
 | Work package | `WP-NN` (+ optional letter slice) | derived from `05-tracking` sections |
 | Freeze gate | `G-<NAME>` | declared in the plan's gates |
-| Design | `D-NN` | one per locked `designs/*.html` |
+| Design | `D-NN` | one per design. From 0.8.0 the ID carries the lock, the work packages that implement it and its verification. |
 
 Each ID lives in the registry with its origin doc and the set of docs it touches. When a review changes something, the IDs say **exactly** which downstream regions to re-sync — no guessing. Once allocated, an ID never renumbers; deletion retires it instead of freeing the number.

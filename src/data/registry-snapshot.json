@@ -1,7 +1,7 @@
 {
   "$schemaVersion": 1,
-  "updatedAt": "2026-10-01T12:39:14.137Z",
-  "asOf": "2026-10-02T15:57:30.151Z",
+  "updatedAt": "2026-12-23T02:18:03.169Z",
+  "asOf": "2026-12-28T07:12:29Z",
   "origin": "last-good",
   "url": "https://registry.ikenga.dev/index.json",
   "pkgs": [
@@ -10,71 +10,83 @@
       "latest": "0.3.1",
       "detail": "pkgs/mcp-browser.json",
       "description": "Model Context Protocol (MCP) server that lets agents drive native child webviews in the Ikenga desktop app — open a pane on a partner portal (Spotify-for-Artists, Bandcamp, Linkfire, etc.), snapshot it, click, fill, and wait. Bypasses iframe CSP `frame-ancestors` by using the system webview.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "tool"
     },
     {
       "name": "@ikenga/mcp-devin",
       "latest": "0.2.1",
       "detail": "pkgs/mcp-devin.json",
       "description": "Model Context Protocol (MCP) server that exposes the user's local Devin CLI to any Ikenga engine — single-turn runs, session listing/resume, and background task delegation.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "tool"
     },
     {
       "name": "@ikenga/mcp-iyke",
-      "latest": "0.3.0",
+      "latest": "0.3.1",
       "detail": "pkgs/mcp-iyke.json",
       "description": "Model Context Protocol (MCP) server that exposes the Ikenga desktop app's iyke control bridge — drive a running Tauri AI workspace from any MCP client (Claude, Cursor, etc.).",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "tool"
     },
     {
       "name": "@ikenga/pkg-agent-ops",
-      "latest": "0.2.3",
+      "latest": "0.2.6",
       "detail": "pkgs/agent-ops.json",
       "description": "Agent Ops — schedule observability, run history, and failure triage over ikenga.db. Multi-file iframe pkg, no build step.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-browser",
-      "latest": "0.1.0",
+      "latest": "0.1.1",
       "detail": "pkgs/browser.json",
       "description": "Playwright verb engine behind Ikenga's /iyke/browser/* contract — replaces the Rust chromiumoxide Chrome engine. Managed (dedicated profile) + Attach (everyday Chrome via the official Playwright extension).",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "sidecar"
     },
     {
       "name": "@ikenga/pkg-content",
-      "latest": "0.4.1",
+      "latest": "0.4.3",
       "detail": "pkgs/content.json",
       "description": "Content — Pipeline (kanban + list), Calendar, Published over the production content schema. Multi-file iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-engine-antigravity",
       "latest": "0.2.2",
       "detail": "pkgs/engine-antigravity.json",
       "description": "Antigravity CLI engine adapter for Ikenga.",
-      "kind": "engine"
+      "kind": "engine",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-claude-code",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "detail": "pkgs/engine-claude-code.json",
       "description": "Claude Code engine adapter for Ikenga — wraps the `claude` CLI as the default AI engine.",
-      "kind": "engine"
+      "kind": "engine",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-codex",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "detail": "pkgs/engine-codex.json",
-      "description": "Codex CLI engine adapter for Ikenga — install-time portability for the OpenAI `codex` CLI.",
-      "kind": "engine"
+      "description": "Codex CLI engine adapter for Ikenga. Runs agent sessions on the OpenAI `codex` CLI and, at install time, writes pkg-shipped MCP servers, subagents and skills into Codex's own configuration.",
+      "kind": "engine",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-cursor-agent",
-      "latest": "0.1.0",
+      "latest": "0.1.1",
       "detail": "pkgs/engine-cursor-agent.json",
-      "description": "Cursor agent CLI engine adapter for Ikenga (scaffold-only; runtime stubbed).",
+      "description": "Cursor agent CLI engine adapter for Ikenga. Scaffold only: the runtime is not implemented yet.",
       "kind": "engine",
-      "visibility": "hidden"
+      "visibility": "hidden",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-noop",
@@ -82,42 +94,49 @@
       "detail": "pkgs/engine-noop.json",
       "description": "No-op engine adapter for Ikenga — proves the engine pluggability pattern; used as a test fixture and for shell-without-AI mode.",
       "kind": "engine",
-      "visibility": "hidden"
+      "visibility": "hidden",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-opencode",
       "latest": "0.1.0",
       "detail": "pkgs/engine-opencode.json",
       "description": "OpenCode CLI engine adapter for Ikenga.",
-      "kind": "engine"
+      "kind": "engine",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-openrouter",
-      "latest": "0.2.0",
+      "latest": "0.2.1",
       "detail": "pkgs/engine-openrouter.json",
-      "description": "OpenRouter unified engine adapter for Ikenga.",
-      "kind": "engine"
+      "description": "OpenRouter engine adapter for Ikenga. Runs chat sessions on any model available through OpenRouter, using a single API key.",
+      "kind": "engine",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-engine-pi",
       "latest": "0.1.0",
       "detail": "pkgs/engine-pi.json",
       "description": "Pi coding agent CLI engine adapter for Ikenga.",
-      "kind": "engine"
+      "kind": "engine",
+      "ngwaKind": "engine"
     },
     {
       "name": "@ikenga/pkg-finance",
-      "latest": "0.3.2",
+      "latest": "0.3.4",
       "detail": "pkgs/finance.json",
       "description": "Finance — Overview / Transactions / Receivables / Inter-Company / Reports over the production finance schema. Multi-file iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-git",
       "latest": "0.2.1",
       "detail": "pkgs/git.json",
       "description": "com.ikenga.git — Git mini-app pkg (Bun sidecar + MCP + UI) that tracks every Ikenga project's repo(s), reuses the user's existing git/gh auth by shelling out rather than storing credentials, and makes agent worktrees, attribution and stale-base hazards first-class.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-hello",
@@ -125,112 +144,140 @@
       "detail": "pkgs/hello.json",
       "description": "Minimal Ikenga pkg — proves the registry install pipeline end-to-end without bringing any UI, sidecar, or MCP surface.",
       "kind": "skill",
-      "visibility": "hidden"
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-mail",
-      "latest": "0.3.1",
+      "latest": "0.3.3",
       "detail": "pkgs/mail.json",
       "description": "Mail — Inbox, Triage, All, Drafts over the production mail schema. No-build iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
+    },
+    {
+      "name": "@ikenga/pkg-mattermost",
+      "latest": "0.8.0",
+      "detail": "pkgs/mattermost.json",
+      "description": "Mattermost bridge sidecar for Ikenga remote agents (B5: threads mapped onto Chi runs, plan-then-approve, scheduled posts, mode ceiling and audit log)",
+      "kind": "embedded",
+      "ngwaKind": "sidecar"
     },
     {
       "name": "@ikenga/pkg-meetings",
       "latest": "0.2.1",
       "detail": "pkgs/meetings.json",
       "description": "Ikenga Meetings app: local recording controls, synchronized transcript player, and meeting intelligence.",
-      "kind": "app"
+      "kind": "app",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-notion",
       "latest": "0.2.3",
       "detail": "pkgs/notion.json",
       "description": "Notion webview package",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-outbound",
-      "latest": "0.3.2",
+      "latest": "0.4.1",
       "detail": "pkgs/outbound.json",
       "description": "Outbound — Email, Newsletter, Sequences, Social channels over the production outbound schema. No-build iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-research",
-      "latest": "0.3.1",
+      "latest": "0.3.3",
       "detail": "pkgs/research.json",
       "description": "Research — Reports (list+detail), Sources (monitored register), Personas (ICP grid) over the research_notes + research_sources schema. Multi-file iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-sales",
-      "latest": "0.4.1",
+      "latest": "0.5.2",
       "detail": "pkgs/sales.json",
-      "description": "Sales — Pipeline, Forecast, Won over the production sales schema. Multi-file iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "description": "Sales: a pipeline, forecast and won-deals view for your deals, stored on this computer.",
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-sentry",
       "latest": "0.2.3",
       "detail": "pkgs/sentry.json",
       "description": "Sentry webview package",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-spotify",
       "latest": "0.2.3",
       "detail": "pkgs/spotify.json",
       "description": "Spotify for Artists webview package",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-strategy",
-      "latest": "0.3.1",
+      "latest": "0.3.3",
       "detail": "pkgs/strategy.json",
       "description": "Strategy — OKR board (board + list), Cycles, Reviews over the production strategy schema. Multi-file iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "visibility": "hidden",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-studio",
-      "latest": "0.8.0",
+      "latest": "0.9.1",
       "detail": "pkgs/studio.json",
       "description": "com.ikenga.studio app pkg — project sidecar (storyboard/render queue with fal.ai + Excalidraw renderer adapters), FFmpeg-backed exporter, prompt-package Track-B handoff, a 40-tool MCP server, and the full M-A production-desk iframe UI.",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-tasks",
-      "latest": "0.8.4",
+      "latest": "0.9.2",
       "detail": "pkgs/tasks.json",
-      "description": "Tasks — List, Agenda, Triage over the production tasks schema. Multi-file iframe pkg; deterministic CSS vendoring build.",
-      "kind": "embedded"
+      "description": "Tasks: list, agenda and triage for your work, stored on this computer.",
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/pkg-wikipedia",
       "latest": "0.1.1",
       "detail": "pkgs/wikipedia.json",
       "description": "Wikipedia webview package — the native child-webview proof for Phase 1",
-      "kind": "embedded"
+      "kind": "embedded",
+      "ngwaKind": "app"
     },
     {
       "name": "@ikenga/skill-groundwork",
-      "latest": "0.7.6",
+      "latest": "0.8.4",
       "detail": "pkgs/skill-groundwork.json",
       "description": "Reusable research → design → plan → orchestrate → act skill for Claude Code.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     },
     {
       "name": "@ikenga/skill-thunderbird",
       "latest": "0.2.1",
       "detail": "pkgs/skill-thunderbird.json",
       "description": "Thunderbird mail skill — read/search the local Thunderbird mbox store and save reply drafts to the IMAP server.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     },
     {
       "name": "@ikenga/storyboard-workflow",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "detail": "pkgs/storyboard-workflow.json",
       "description": "Engine-agnostic 3-pass storyboard workflow. The only Studio-coupled fragment is an optional --mode personal block that stays inert elsewhere.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     },
     {
       "name": "@ikenga/studio-archetypes",
@@ -248,32 +295,36 @@
         "archetype-product",
         "archetype-tutorial",
         "studio-core-blocks"
-      ]
+      ],
+      "ngwaKind": "bundle"
     },
     {
       "name": "@ikenga/studio-beat-detect",
       "latest": "0.2.1",
       "detail": "pkgs/studio-beat-detect.json",
       "description": "Portable beat-detection skill — self-contained beat_detect.py (stdlib + optional librosa/madmom). Zero Ikenga runtime calls; usable by any agent via npx skills add.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     },
     {
       "name": "@ikenga/studio-breakdown",
       "latest": "0.2.0",
       "detail": "pkgs/studio-breakdown.json",
       "description": "Turn a script into a populated Studio storyboard in one pass — segment into shots (cells) and extract characters/locations/props as reusable seed-locked anchors. Agent-driven via the com.ikenga.studio MCP; generates nothing (no spend) — it proposes a board for the human to approve.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     },
     {
       "name": "@ikenga/studio-doctor",
       "latest": "0.2.2",
       "detail": "pkgs/studio-doctor.json",
       "description": "Studio toolchain preflight — pure-shell check.sh that verifies the local render stack. Zero coupling; independently useful as a doctor/preflight skill.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     },
     {
       "name": "@ikenga/studio-toolchain",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "detail": "pkgs/studio-toolchain.json",
       "description": "Studio toolchain suite — the interview/instantiate/render/author loop (init, oneshot, watch, archetype-build, block-author, generate-narration, freeform-video) that drives the Studio MCP surface (archetype.* / block.* / render.*).",
       "kind": "bundle",
@@ -285,14 +336,16 @@
         "studio-init",
         "studio-oneshot",
         "studio-watch"
-      ]
+      ],
+      "ngwaKind": "bundle"
     },
     {
       "name": "@ikenga/video-script-structure",
-      "latest": "0.2.1",
+      "latest": "0.2.2",
       "detail": "pkgs/video-script-structure.json",
       "description": "Pure schema/convention doc for video script structure. Engine-agnostic, zero deps — a reusable authoring convention any agent can adopt.",
-      "kind": "skill"
+      "kind": "skill",
+      "ngwaKind": "skill"
     }
   ]
 }

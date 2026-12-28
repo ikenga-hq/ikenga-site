@@ -48,8 +48,15 @@ const stamps = {
 	terminal: sinceLabel('terminal.continuity'),
 	teams: sinceLabel('server.multi-user'),
 };
-// The terminal claim covers continuity, search and the live working directory.
+// The terminal claim covers continuity, search, the live working directory and replay.
 feature('terminal.navigation');
+feature('terminal.replay', ['shipped']);
+// Projects: one search, and the Changes tab (beta).
+feature('workspace.search', ['shipped']);
+const changes = feature('workspace.changes', ['beta']);
+// Chi: conversations (beta), and the permission rules behind the cards.
+const conversations = feature('chi.conversations', ['beta']);
+feature('terminal.permission-inbox');
 // Trust list rows.
 ['registry.signed-catalog', 'ngwa.install-consent', 'updates.permission-review', 'vault.passphrase', 'security.app-lock'].forEach((id) => feature(id));
 
@@ -251,7 +258,15 @@ const pageData = JSON.stringify({
 						</div>
 						<div class="split">
 							<div>
-								<p>Each project's files, artifacts, agent sessions and tools sit together in the Explorer.</p>
+								<p>
+									Each project's files, artifacts, agent sessions and tools sit together in the Explorer. One search
+									finds files, sessions, artifacts, actions and settings.
+								</p>
+								<p>
+									The Changes tab (beta since {changes.since}) shows what each session changed. Choose what goes in
+									the next commit, and revert what you don't want.
+								</p>
+								<p class="limits">{changes.limits[0]}</p>
 							</div>
 							<Render id="explorer" />
 						</div>
@@ -267,9 +282,15 @@ const pageData = JSON.stringify({
 									Send work to Claude Code or another engine. Answer its permission requests, and watch its cost and
 									tool calls as they happen. Named seats let you pick a session up again by name.
 								</p>
+								<p>
+									Conversations (beta since {conversations.since}) let you read and continue a session without its
+									terminal, on the desktop or on a paired phone. The agent keeps working when you close the device.
+								</p>
 								<p class="limits">
-									Only terminals that Ikenga starts are tracked. Permission cards work with Claude Code; other engines
-									apply their own rules. Figures an engine does not report show as a dash.
+									Only terminals that Ikenga starts are tracked. In a terminal, permission cards work with Claude Code;
+									other engines apply their own rules there. Claude terminals that Ikenga starts work without asking
+									unless you choose "Asks first" in Settings. Conversations are off until you turn them on in Settings.
+									Figures an engine does not report show as a dash.
 								</p>
 							</div>
 							<Render id="seats" />
@@ -322,7 +343,8 @@ const pageData = JSON.stringify({
 						</div>
 						<p>
 							Terminals pick up where you left them after a restart. Search what a session printed, and follow its live
-							working directory.
+							working directory. Replay a Claude session step by step: what you wrote, the files it read and edited,
+							and the commands it ran.
 						</p>
 						<div class="empty-slot" role="note">
 							<strong>Terminal</strong><span
@@ -357,7 +379,8 @@ const pageData = JSON.stringify({
 						<div class="h2-row"><h2 id="h-engines">Engines, and how ready each one is.</h2></div>
 						<p>
 							Ikenga drives the coding agent you already use. Each engine uses your own install, sign-in or key; Ikenga
-							includes no model access. Permission cards work with Claude Code; other engines apply their own rules.
+							includes no model access. In a conversation, Claude Code, Codex and OpenCode ask before they run commands
+							or edit files. In a terminal, permission cards work with Claude Code; other engines apply their own rules.
 						</p>
 						<table class="table engines">
 							<thead>
@@ -387,9 +410,9 @@ const pageData = JSON.stringify({
 							<h2 id="h-teams">Remote and teams, on a server you run.</h2><span class="since">{stamps.teams}</span>
 						</div>
 						<p>
-							Ikenga 0.19.0 adds people, devices and an audit log on an Ikenga server. Each feature below is in beta.
-							The desktop download does not include a server: device pairing, permission routing and the multi-user
-							server need one that you build and run yourself.
+							People, devices and an audit log come with an Ikenga server. Each feature below is in beta. The desktop
+							download does not include a server: device pairing, permission routing and the multi-user server need one
+							that you install and run yourself, on a Linux host, from the server download attached to each release.
 						</p>
 						<TeamFeatures />
 						<div class="inline-only"><PairCard /></div>

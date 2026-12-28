@@ -11,11 +11,11 @@ Each action is a focused step you call when you need it. They're **stateless**: 
 | --- | --- |
 | **init** | First-run interview (goal + profile) and scaffolds the spine + `.groundwork.json`. |
 | **research** | Spawns a researcher agent that fills `02`/`03` in place — external (cited URLs) and internal (`path:line`). `--sweep` fans out finders by angle via a Workflow. |
-| **design** | Produces ≥2 comparable `designs/*.html` for the current phase and locks one. Profile-gated. |
+| **design** | Produces ≥2 comparable `designs/*.html` for the current phase and locks one. Profile-gated. From 0.8.0 each design has an ID (`D-NN`) that is tracked through produce, review, lock, implement and verify. |
 | **subplan** | Scaffolds a focused `NN-*.md` from one of three archetypes — **diff-plan**, **decision-doc**, **bug-doc**. |
 | **review** | The highest-value recurring action. A reviewer agent appends a new dated **Round** to `04`, allocates gap IDs, and re-syncs affected docs by ID. `--panel` runs a verified, adversarial reviewer panel. |
 | **clarify** | Readiness gate — scans for open questions, unspecified IDs, and missing locked designs before orchestrate. |
-| **orchestrate** | Generates `09-orchestration.md` (waves, gates, per-task briefs) from `05`. `--emit-workflow` also writes a runnable Workflow — see [Orchestrate & Workflow](/docs/use/groundwork/orchestrate/). |
+| **orchestrate** | Generates `09-orchestration.md` (waves, gates, per-task briefs) from `05`, and fills the work-package matrix, wave plan and critical path in `05-tracking.md`. `--emit-workflow` also writes a runnable Workflow — see [Orchestrate & Workflow](/docs/use/groundwork/orchestrate/). |
 | **refresh-board** | (Re)generates `artifact/board.html` from the current docs. |
 | **explorer** | (Re)generates `artifact/explorer.html` — a fully-offline file tree + tabbed viewer with search. See [The explorer](/docs/use/groundwork/explorer/). |
 | **plans-index** | (Re)generates `<plans-dir>/_index.html` — a cross-plan dashboard, one card per plan with drill-in to each explorer / board. |
