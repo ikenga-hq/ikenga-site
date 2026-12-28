@@ -135,6 +135,32 @@ Everything lives under `/opt/ikenga/data`. On a multi-user server, `operator/sec
 
 Each account can export its own data as a backup file from the browser, and import one to put it back.
 
+## Runs with a fixed toolset
+
+A program that starts agent runs for other people, such as the [Mattermost bridge](/docs/reference/catalogue/mattermost/), can limit what a Claude Code run may do. From 0.28.0 the server's `chi_run` call takes an optional `toolPolicy`:
+
+```json
+{
+  "toolPolicy": {
+    "tools": ["Read", "Grep", "Bash"],
+    "allowedTools": ["Bash(git status)"],
+    "disallowedTools": ["WebFetch"],
+    "mode": "dontAsk",
+    "strictMcp": true,
+    "settingSources": []
+  }
+}
+```
+
+- `mode` is `dontAsk` or `default`, `strictMcp` must be `true` (tool servers never load on such a run), and `settingSources` is `[]` or `["project"]`.
+- The server builds the `claude` command from the policy and runs it so that any tool that is not allowed is refused at once, with no prompt. If the engine asks for a decision anyway, the run is ended and marked failed.
+- The policy is stored with the run and applied again when the run is resumed. A run whose stored policy is missing refuses to resume; it never runs without its limits.
+- A policy on any engine other than Claude Code, or a policy with an unknown field, fails the call and starts no run.
+- **Allow rules do not limit reading.** Read and read-only commands still run, so the run's working folder is the boundary for what it can read.
+- A persistent run with a policy stays inside the server process and does not survive a server restart. The result says so.
+
+Check before you rely on it: `GET /api/health` returns `"capabilities": ["chi.toolPolicy"]` on a server that enforces policies. A server without it ignores the field and runs with every tool the account has.
+
 ## The provisioning script
 
 `scripts/server/provision.sh` in the ikenga repository sets a host up from a profile file, and you can run it again whenever the profile changes. The example profiles are in `scripts/server/profiles/`. Beyond installing and upgrading the server, it can set up:

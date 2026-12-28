@@ -1,0 +1,63 @@
+---
+title: Outbox
+description: The one place outgoing email, newsletter, social and sequence drafts wait for a person to approve them.
+---
+
+import FeatureStatus from '../../../../../components/docs/FeatureStatus.astro';
+
+**Outbox** (`@ikenga/pkg-outbound`) is where outgoing communication waits for a person. Email, newsletter, social and sequence drafts that agents produce are parked as drafts. You review, edit, approve, reschedule or reject them here, and a separate send worker sends what you approved. The app itself sends nothing.
+
+<FeatureStatus id="apps.outbound" allowed={['exploring', 'beta', 'shipped']} />
+
+## Install
+
+```bash
+ikenga add @ikenga/pkg-outbound
+```
+
+Requires the Ikenga app. Once it is installed and turned on, Outbox has its own icon in the rail, after Ngwa, with the number of drafts waiting as a badge.
+
+## The three views
+
+- **Inbox** — every draft that needs a decision, across all channels, grouped by urgency: what failed, what is overdue, today, this week, later. Filter by type, destination, status or the agent that drafted it.
+- **Schedule** — an agenda across every channel, or a two-week calendar for one channel.
+- **Sent** — history for each channel, and the rejected drafts with the reasons you gave.
+
+## Reviewing a draft
+
+- **Edit.** Saved edits merge with earlier ones. Approving folds every saved edit into what is sent, so the send worker sends what you saw.
+- **Attachments.** An email can carry up to 20 attachments, each an https address.
+- **Reschedule** moves the send time. **Reject** stores your reason. **Retry** is for a send that failed.
+- **Approve** has a 10-second undo window. Before anything is sent the draft is read again, and one that somebody else changed since you saw it is held back with an error.
+- A draft that has already failed, been approved or been sent does not offer Approve again, and says why.
+
+A social post built from a social queue is edited at its source: you can change the text, first comment, media and time, and the edit is checked against the sender's own rules, such as the length limit. Threads on X are read-only.
+
+Keys: J and K move, X selects, / searches, E edits, ⌘S saves, ⌘↵ approves, R rejects, U undoes.
+
+## In a shared project on a server
+
+In a shared project, a member with the **Operator** role can open the Outbox and edit, approve and reject the owner's drafts. A Reviewer or Guest sees a message that it needs the Operator role.
+
+- An approval is recorded under the name of the person who approved, by the server and not by the owner's own process. If the draft changed since it was shown, nothing is approved.
+- A draft that was already approved somewhere else, such as in a team chat, reads "Approved by @name, sending" and has no Approve button.
+- The server can give each person their own queue of outreach emails: one person sees and decides only their own, a named lead sees all of them, and other members see none. The person who runs the server sets who sees what. This separates the Outbox; it does not keep the drafts secret from someone who can reach the owner's session tools.
+- Outreach emails are approved one at a time: "Approve all" skips them. Each shows the sender's state, such as "queued for tomorrow" or "suppressed", and a banner shows while sending is paused.
+
+## Sender mailbox settings
+
+When the app is open against a server that runs a sender, **Settings, Integrations** has a "Sender" section. It never shows on the desktop.
+
+- Every member has a "My outreach mailbox" card for their SMTP and IMAP details.
+- Admins also have cards for the shared mailbox and the services the sender posts to, and can clear anyone's mailbox.
+- Values go to the sender's own vault, not to an account vault that an app or an agent can read, and they are never shown again: the page says only whether each is set, who changed it and when.
+- Save runs the sender's sign-in test first and saves only if it passes. Each change is written to the audit log with the key names, never the values.
+
+## Permissions
+
+It declares SQLite access to its draft tables, network access to the module CDN and to one team's own CRM address, one vault key for that CRM, and the engine, for "Send to chat".
+
+## See also
+
+- [Running an Ikenga server](/docs/operate/)
+- [Browse all packages →](/packages/)

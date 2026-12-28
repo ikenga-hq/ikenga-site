@@ -1410,6 +1410,24 @@
     "last_verified": "2026-10-02"
   },
   {
+    "id": "apps.outbound",
+    "area": "apps",
+    "plain_name": "Outbox app for drafts that wait for your approval",
+    "status": "exploring",
+    "scope": "desktop",
+    "limits": [
+      "Installable today, but built around one team's own sending setup: it shows drafts only when your agents or a send worker put them there, and it does not send anything itself.",
+      "Its declared network access includes one team's own CRM address.",
+      "Only what the send worker sends can be edited. A post built from a social queue lets you change its text only.",
+      "Inside a shared project, approving needs the Operator role and a sender service on the server."
+    ],
+    "fresh_install_ready": false,
+    "audiences": [
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
     "id": "mcp.iyke",
     "area": "mcp",
     "plain_name": "Ikenga control tool for MCP clients",
@@ -1478,6 +1496,24 @@
       "individuals"
     ],
     "last_verified": "2026-10-02"
+  },
+  {
+    "id": "sidecars.mattermost",
+    "area": "sidecars",
+    "plain_name": "Mattermost bridge for agents on a server",
+    "status": "exploring",
+    "scope": "desktop",
+    "limits": [
+      "Built for one team's server setup, and configured by hand in a file on the host.",
+      "Each Mattermost thread is an agent run on an Ikenga server, under the bot's own account. A run cannot ask for permission one action at a time, so the bridge has the agent plan first and act only after an approver reacts.",
+      "Read-only plan runs and tool limits are enforced on Claude Code only.",
+      "Its declared network access is unrestricted."
+    ],
+    "fresh_install_ready": false,
+    "audiences": [
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "skills.groundwork",

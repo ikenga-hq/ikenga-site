@@ -1,0 +1,58 @@
+---
+title: Mattermost bridge
+description: A bridge that turns each Mattermost thread into an agent run on an Ikenga server, with plan-then-approve, scheduled posts and an audit log.
+---
+
+import FeatureStatus from '../../../../../components/docs/FeatureStatus.astro';
+
+The **Mattermost bridge** (`@ikenga/pkg-mattermost`) connects a Mattermost bot to an Ikenga server. Each thread is one agent run on the server, under the bot's own Ikenga account. It is for people who run an Ikenga server for a team.
+
+<FeatureStatus id="sidecars.mattermost" allowed={['exploring', 'beta', 'shipped']} />
+
+## How a thread becomes a run
+
+| In Mattermost | What the bridge does |
+| --- | --- |
+| A new post to the bot | Starts a run and replies "Working…". When the run ends it posts the result as a new reply. |
+| A reply in that thread | Resumes the same run. |
+| A reply while a turn is still running | Says it is still working. It never resumes on top of a live turn. |
+| `stop` or `cancel` | Cancels the run. |
+
+Nobody reaches the bot by default. A post gets through only when both its author and its channel are on the bot's lists. A refused post never reaches the server.
+
+## Plan first, act after approval
+
+A run on a server has nobody at a terminal to answer a permission request, so a tool that needs permission fails. The bridge works around that in two steps:
+
+1. Every thread turn runs in plan mode, which is read-only. The agent's answer, or its plan, is posted in the thread.
+2. A second post asks the approvers. A 👍 from an approver starts a new run that carries out the plan as posted. A 👎 denies it, and no answer within the time limit (15 minutes unless you change it) counts as a denial.
+
+Approvers are a separate list from the people who may talk to the bot. The first decision wins. A new message in the thread withdraws a plan that is waiting. A later reply is planned again and needs a new approval: an approved run's write access is never passed on.
+
+## Other parts
+
+- **Scheduled posts.** A schedule starts a read-only run and posts the result in a channel.
+- **A mode ceiling.** `maxMode` caps the permission mode of every run the bridge asks for.
+- **An audit log.** One hash-chained file for each bot records who asked for what, who approved it and how each run ended. It never holds message text, plans or outputs. No run starts if its record cannot be written.
+- **Per-person tool limits.** A person can be given a fixed toolset. The bridge then starts a [run with a fixed toolset](/docs/operate/#runs-with-a-fixed-toolset), and refuses to start one if the server does not say it can enforce the limits.
+- **Outbox cards.** Optionally, drafts that wait in the [Outbox](/docs/reference/catalogue/outbound/) can be approved from Mattermost with a reaction or a button.
+
+## What is enforced, and by what
+
+| Rule | Enforced by |
+| --- | --- |
+| Only listed people in listed channels reach the bot | The bridge. |
+| Only an approver can approve; first decision wins; no answer is a denial | The bridge. |
+| A plan turn and a scheduled run cannot write | The server and Claude Code. **On Claude Code only**: on another engine nothing restricts the run. |
+| The mode ceiling | The bridge, for the runs it asks for. It does not cover another client signed in as the bot's account. |
+| The approved run does what the plan said | Nobody. |
+| The audit log cannot be altered unnoticed | Partly. Edits inside the kept history are detected; cutting off the newest entries is not. |
+
+## Permissions
+
+It declares two vault keys, the Mattermost address and the bot's token, and unrestricted network access.
+
+## See also
+
+- [Running an Ikenga server](/docs/operate/)
+- [Browse all packages →](/packages/)
