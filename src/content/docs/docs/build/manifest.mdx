@@ -6,7 +6,7 @@ description: How manifest.json declares what a pkg contributes and what it may t
 import { Aside } from '@astrojs/starlight/components';
 import FeatureStatus from '../../../../components/docs/FeatureStatus.astro';
 
-Every pkg has a `manifest.json` at its root. The shell reads it at boot, validates it, and registers each block it declares. Anything the manifest does not declare, the pkg does not get. This page explains the blocks and the choices behind them; the schema itself is published as the `ManifestSchema` export of [`@ikenga/contract`](https://www.npmjs.com/package/@ikenga/contract).
+Every pkg has a `manifest.json` at its root. The shell reads it at boot, validates it, and registers each block it declares. Anything the manifest does not declare, the pkg does not get. This page explains the blocks and the choices behind them; the schema itself is published as the `ManifestSchema` export of [`@ikenga/contract`](https://www.npmjs.com/package/@ikenga/contract). From contract 0.22.0 the package also ships it as a JSON Schema, at `schemas/manifest/v5.json`, for editors and other tools.
 
 <FeatureStatus id="sdk.contract" />
 
@@ -109,6 +109,14 @@ Capabilities are host features a pkg opts in to. The shell resolves them and han
 | `engine` | Engine scopes; `"invoke"` lets the pkg send work to the active agent session. |
 | `notify` | `"send"` lets the pkg raise a system notification. |
 | `events` | Events the pkg may use. |
+
+What the shell enforces, from shell 0.34.0:
+
+- A pkg's page runs on its own and reaches Ikenga only through the `host.*` functions made for pkgs. It can use only the tables it lists in `sqlite.tables`, and it cannot use the tables Ikenga keeps for itself.
+- Before a pkg sends text to an agent, Ikenga shows the person the text and asks which agent should get it.
+- `net` and the folders in `fs.read` and `fs.write` are what the pkg says it uses, and the install sheet shows them. Ikenga does not block a pkg's page or program from reaching other sites, and a pkg's programs run with the person's own access to files.
+
+A refused `host.*` call carries a `reason`: `scope-denied` when the manifest does not declare the scope, and `check-unavailable` when the shell could not run the check, in which case a retry may succeed. `hostRefusalCode()` in `@ikenga/contract` (0.23.0 and later) maps either to its RPC code.
 
 ## Trust
 

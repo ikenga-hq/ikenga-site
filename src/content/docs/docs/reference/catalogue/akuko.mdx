@@ -1,0 +1,47 @@
+---
+title: Akuko
+description: An agent skill that takes a short story, treatment or film script to a short film, one reviewed stage at a time.
+---
+
+import FeatureStatus from '../../../../../components/docs/FeatureStatus.astro';
+
+**Akuko** (`@ikenga/skill-akuko`) is an agent skill that takes a short story, a treatment or a film script to a short film, one reviewed stage at a time. You work with it in chat. Each stage produces something you look at on a review board, an HTML page, and nothing moves on until you approve it.
+
+<FeatureStatus id="skills.akuko" />
+
+## Install
+
+```bash
+npx skills add ikenga-hq/akuko
+```
+
+It runs in Claude Code and other agents that read the open skills format. The Ikenga app is optional.
+
+## The stages
+
+`intake → breakdown → sketch board → bibles → key frames → motion → sound → assemble → export`
+
+| Stage | What it does |
+| --- | --- |
+| **Intake** | Brings in a story, treatment or screenplay and produces a [Fountain](https://fountain.io) screenplay. |
+| **Breakdown** | Scenes, beats and shots sized to clip limits. It can import an existing shot list. |
+| **Sketch** | Framing panels and beat boards. Free: no provider is called. |
+| **Bibles** | Character sheets, location plates and a style lookbook. |
+| **Key frames** | Final panels from the sketch board and the bibles, with a continuity check. |
+| **Motion** | Image-to-video clips from approved key frames, one shot at a time. Paid clips are opt-in for each shot. |
+| **Lip-sync** | Makes a speaker say a shot's line on its approved key frame or clip. |
+| **Sound** | Voice-over with real word timings, captions, and music or effects that you supply. |
+| **Assemble** | A free animatic preview, or a free rough cut, as one MP4. |
+| **Export** | Hands what is approved to DaVinci Resolve: the media in shot order plus a timeline. |
+
+## What you control
+
+- **Spend.** Paid generation runs only with your own provider keys, under a budget cap you set, and only after you approve that job's estimate. `status` reports a cost estimate for the whole film.
+- **House rules.** A project can carry rules, such as "no real brand names in prompts". Every paid job is checked against them first, and a breach is refused.
+- **Sign-off.** Milestones can need a named person's sign-off. The agent never signs.
+
+## See also
+
+- [Source on GitHub](https://github.com/ikenga-hq/akuko)
+- [Groundwork](/docs/use/groundwork/) — the planning skill
+- [Browse all packages →](/packages/)

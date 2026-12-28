@@ -1,19 +1,133 @@
 ---
 title: Running an Ikenga server
-description: Ikenga can also run as a server you host yourself. What exists today, and what it does not do yet.
+description: Install the Ikenga server on a Linux host you control, for yourself or for a team. What it does today, how to set it up, and what it does not do yet.
 ---
 
 import FeatureStatus from '../../../../components/docs/FeatureStatus.astro';
 
-This section is for people who run an Ikenga server: on their own, to reach their workspace from another device, or for a team as a multi-user server. The step-by-step guides are still being written. Until they land, this page says what exists today and what it does not do yet.
+`ikenga-server` is the same workspace as the desktop app, served to a browser, with no display needed. Run it on a Linux machine you control to reach your workspace from another computer or a phone, or to share one server with a team.
 
-## What exists today
+Both modes are in beta. The server is not part of the desktop download: you install it from the server download attached to each release, and you run it yourself.
 
-Both server modes are in beta. Neither is part of the desktop download: you build and deploy the server yourself.
+| Mode | Who signs in | Use it for |
+| --- | --- | --- |
+| **Multi-user** | Local accounts, with a username and password. Each person's work runs as their own Unix user. | A team, or any server more than one person can reach. |
+| **Single-user** | Anyone holding the server's token, and devices you pair. | One person, or a private machine where everyone who holds the token is trusted. |
 
 <FeatureStatus id="server.headless" />
 
 <FeatureStatus id="server.multi-user" />
+
+## What you need
+
+- A Linux host with systemd and root access. Releases are built for x86_64 and arm64. arm64 is newer and has had less testing.
+- glibc. The builds are tested on Debian 12 and on Ubuntu 22.04 and newer. There is no musl or Alpine build.
+- `ca-certificates`, `curl`, `git`, `tmux` and `procps`, plus [Bun](https://bun.sh) for the agent tools that ship as JavaScript.
+- The coding agents you want to use (for example `claude`), installed on the host.
+- Multi-user mode needs real root. It refuses to start without it.
+
+## Install from a release
+
+Replace `X.Y.Z` with the release you want, and `amd64` with `arm64` on an ARM host.
+
+```bash
+V=X.Y.Z; A=amd64
+BASE=https://github.com/ikenga-hq/ikenga/releases/download/v$V
+curl -fsSLO $BASE/ikenga-server_${V}_linux_$A.tar.gz
+curl -fsSLO $BASE/SHA256SUMS.txt
+sha256sum -c --ignore-missing SHA256SUMS.txt     # must say OK for the tarball
+
+sudo install -d -m 0755 /opt/ikenga
+sudo tar -xzf ikenga-server_${V}_linux_$A.tar.gz -C /opt/ikenga
+/opt/ikenga/bin/ikenga-server --version          # prints X.Y.Z
+```
+
+A matching checksum shows the download is intact. To check that it was built by the Ikenga release workflow, verify the build attestation:
+
+```bash
+gh attestation verify ikenga-server_${V}_linux_$A.tar.gz -R ikenga-hq/ikenga
+```
+
+## Settings file
+
+The server reads `/opt/ikenga/.env`. It holds secrets, so create it root-only before the first start:
+
+```bash
+sudo install -d -m 0700 /opt/ikenga/data
+sudo touch /opt/ikenga/.env && sudo chmod 600 /opt/ikenga/.env
+```
+
+| Variable | Mode | What it does |
+| --- | --- | --- |
+| `IKENGA_HOST` | both | The address to listen on. Unset, it is `127.0.0.1`, which other machines cannot reach. Set it to a private address such as the host's Tailscale address, or leave it unset and put a reverse proxy in front. Do not bind a public address directly. |
+| `IKENGA_PUBLIC_URL` | both | The https address people reach the server on. Pairing and invite links start with it. |
+| `IKENGA_TRUSTED_PROXIES` | both | The addresses of your reverse proxy, for example `127.0.0.1`. Without it, every device behind the proxy shares the proxy's address for pairing limits, sign-in backoff and the audit log. |
+| `IKENGA_AUTH_TOKEN` | single-user | The token clients sign in with. Without it the server makes a new one at every start, so every client breaks after a restart. |
+| `IKENGA_FILE_LINKS` | multi-user | `true` lets accounts share one of their own files by an outside link. Off by default, and it needs `IKENGA_PUBLIC_URL`. |
+
+The server speaks plain HTTP and has no TLS of its own. Reach it over a private network, or put an HTTPS proxy such as Caddy in front. Pairing a phone, installing the browser app and push notifications need HTTPS.
+
+## Start a multi-user server
+
+```bash
+sudo install -m 0644 /opt/ikenga/ikenga-server-t1.service /etc/systemd/system/
+# Check the host first. It changes nothing, and exits 0 when multi-user mode can run:
+sudo /opt/ikenga/bin/ikenga-server probe --executor-tier t1 --data-dir /opt/ikenga/data
+# The first admin, before the first start (it asks for the password):
+sudo /opt/ikenga/bin/ikenga-server accounts --data-dir /opt/ikenga/data create ada --admin
+sudo systemctl daemon-reload && sudo systemctl enable --now ikenga-server-t1
+curl -fsS http://127.0.0.1:4000/api/health
+```
+
+Then sign in as that admin in a browser, at the address the server is reachable on. If the service fails to start, run the `probe` line again: the server never falls back to a weaker mode.
+
+## Start a single-user server
+
+```bash
+sudo useradd --system --create-home --home-dir /home/ikenga --shell /bin/bash ikenga
+sudo chown ikenga:ikenga /opt/ikenga/data
+sudo sh -c 'umask 077; printf "IKENGA_AUTH_TOKEN=%s\n" "$(openssl rand -hex 32)" >> /opt/ikenga/.env'
+sudo install -m 0644 /opt/ikenga/ikenga-server.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now ikenga-server
+curl -fsS http://127.0.0.1:4000/api/health
+```
+
+Install one of the two units, not both. Each listens on port 4000.
+
+## People, devices and what they can do
+
+On a multi-user server each person signs in to their own account. You invite people to a project, or to one file, with a role. You pair a phone or another computer with a short code, and each device gets its own access level.
+
+<FeatureStatus id="access.members" />
+<FeatureStatus id="access.device-pairing" />
+<FeatureStatus id="access.permission-routing" />
+<FeatureStatus id="access.file-links" />
+<FeatureStatus id="access.audit-log" />
+<FeatureStatus id="vault.member-secrets" />
+
+## In the browser and on a phone
+
+The browser app can be installed, and it sends push notifications. On a phone you can read a session, start a run and answer a request. With conversations turned on, the phone has three tabs: Needs you, Chats and Projects.
+
+<FeatureStatus id="server.installable-client" />
+<FeatureStatus id="server.browser-apps" allowed={['next', 'in-progress', 'beta', 'shipped']} />
+
+## Updates and health
+
+An admin sees when a new server release is available, and can start the update from the browser. Nothing installs itself. **Settings, About** also shows the server's memory, disk and load to admins.
+
+<FeatureStatus id="server.updates" />
+<FeatureStatus id="server.health" />
+
+## Backups and the secrets key
+
+Everything lives under `/opt/ikenga/data`. On a multi-user server, `operator/secrets-kek` protects every member's stored secrets. If you lose it you lose those secrets, so keep a copy somewhere other than your data backups. `ikenga-server secrets rotate-kek` rotates it.
+
+Each account can export its own data as a backup file from the browser, and import one to put it back.
+
+## More
+
+The server's own README covers reverse proxies, containers, shared projects, add-on scripts and the update units in full: [scripts/server in the ikenga repository](https://github.com/ikenga-hq/ikenga/tree/main/scripts/server).
 
 ## Questions
 

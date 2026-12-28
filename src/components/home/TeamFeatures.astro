@@ -1,7 +1,7 @@
 ---
-// The six team features released in 0.19.0. Status, version and every limit
+// The team features that need an Ikenga server. Status, version and every limit
 // are read from the truth data; only the one-line description is written here.
-// Each row is beta, and each one needs an Ikenga server that you build and run
+// Each row is beta, and each one needs an Ikenga server that you install and run
 // yourself: the desktop download does not include one.
 import { feature, type FeatureRow } from '../../lib/truth/read';
 
@@ -19,7 +19,7 @@ const ITEMS: { id: string; name: string; what: string }[] = [
 	{
 		id: 'access.permission-routing',
 		name: 'Permission routing',
-		what: 'A paired phone or laptop can answer permission requests from the agents in your desktop app. Choose whether those requests are answered on this device only or on any paired device. Each device’s access level caps what it may approve.',
+		what: 'A paired phone or laptop can answer permission requests from your agents, in your desktop app or on a server. Choose whether those requests are answered on this device only or on any paired device. Each device’s access level caps what it may approve.',
 	},
 	{
 		id: 'access.members',
@@ -35,6 +35,11 @@ const ITEMS: { id: string; name: string; what: string }[] = [
 		id: 'vault.member-secrets',
 		name: 'Per-person secrets',
 		what: 'Each person on a multi-user server keeps their own secrets, separate from everyone else’s.',
+	},
+	{
+		id: 'access.file-links',
+		name: 'Outside links to a file',
+		what: 'Share one of your own files with someone who has no account, by a link you can give a passcode and an end date, and revoke at any time.',
 	},
 ];
 
@@ -54,7 +59,7 @@ const rows: (FeatureRow & { name: string; what: string })[] = ITEMS.map((i) => (
 					<span class="pill beta">Beta</span>
 				</p>
 				<p>{r.what}</p>
-				<p class="where">On a server you build and run yourself.</p>
+				<p class="where">On a server you install and run yourself.</p>
 				{r.limits.length > 0 && (
 					<ul class="lim" aria-label={`${r.name}: limits`}>
 						{r.limits.map((l) => (

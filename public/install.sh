@@ -13,7 +13,7 @@
 #   IKENGA_INSTALL_DIR   Linux portable install dir (default: $HOME/.local/bin).
 #                        Ignored when IKENGA_FORMAT=deb (system install).
 #   IKENGA_FORMAT        Linux installer format: deb or appimage. Default is
-#                        deb when dpkg is present (a ~22 MB system install) and
+#                        deb when dpkg is present (a ~25 MB system install) and
 #                        appimage otherwise (a ~110 MB no-sudo portable build).
 #                        deb requires dpkg + apt-get; sudo prompts are not
 #                        auto-run under `curl … | sh`, so the script prints
@@ -107,7 +107,7 @@ if [ "$os" = "darwin" ]; then
 	asset="Ikenga_${ver}_universal.dmg"
 	url="https://github.com/$REPO/releases/download/$tag/$asset"
 	echo "→ Downloading $asset"
-	hint "  ~40 MB over GitHub's CDN."
+	hint "  ~45 MB over GitHub's CDN."
 	download "$url" "$tmp/$asset"
 
 	echo "→ Mounting"
@@ -162,7 +162,7 @@ if [ "$os" = "linux" ]; then
 		exit 1
 	fi
 	# Resolve the `auto` default: prefer the smaller .deb when dpkg is present
-	# (a ~22 MB system install) over the ~110 MB no-sudo AppImage. The AppImage
+	# (a ~25 MB system install) over the ~110 MB no-sudo AppImage. The AppImage
 	# is ~5× larger and reads as a "hang" on a slow connection, so it's the
 	# fallback, not the default. An explicit IKENGA_FORMAT wins either way.
 	if [ "$FORMAT" = "auto" ]; then
@@ -184,7 +184,7 @@ if [ "$os" = "linux" ]; then
 			echo "→ Downloading $asset"
 			hint "  ~110 MB over GitHub's CDN — this can take a few minutes; it isn't stuck."
 			if command -v dpkg >/dev/null 2>&1; then
-				hint "  (Smaller system install available: IKENGA_FORMAT=deb — ~22 MB.)"
+				hint "  (Smaller system install available: IKENGA_FORMAT=deb — ~25 MB.)"
 			fi
 			mkdir -p "$dir"
 			download "$url" "$bin"
@@ -224,7 +224,7 @@ if [ "$os" = "linux" ]; then
 			out="/tmp/$asset"
 
 			echo "→ Downloading $asset"
-			hint "  ~22 MB over GitHub's CDN, then one sudo paste to install."
+			hint "  ~25 MB over GitHub's CDN, then one sudo paste to install."
 			hint "  (Prefer a no-sudo portable build? Re-run with IKENGA_FORMAT=appimage — ~110 MB.)"
 			download "$url" "$out"
 

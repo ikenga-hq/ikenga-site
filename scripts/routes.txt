@@ -65,6 +65,9 @@
 /docs/groundwork/orchestrate
 /docs/groundwork/profiles
 /docs/groundwork/state-model
+/docs/use/workspace
+/docs/operate
+/docs/reference/catalogue/akuko
 
 # Old URLs that already redirect (see public/_redirects)
 /how-it-works

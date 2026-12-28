@@ -3,19 +3,19 @@
     "id": "claude-code",
     "pkg": "@ikenga/pkg-engine-claude-code",
     "tier": "supported",
-    "version": "0.2.1"
+    "version": "0.2.2"
   },
   {
     "id": "codex",
     "pkg": "@ikenga/pkg-engine-codex",
     "tier": "beta",
-    "version": "0.2.1"
+    "version": "0.2.2"
   },
   {
     "id": "openrouter",
     "pkg": "@ikenga/pkg-engine-openrouter",
     "tier": "beta",
-    "version": "0.2.0"
+    "version": "0.2.1"
   },
   {
     "id": "antigravity",
@@ -39,7 +39,7 @@
     "id": "cursor-agent",
     "pkg": "@ikenga/pkg-engine-cursor-agent",
     "tier": "hidden",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   {
     "id": "noop",

@@ -55,6 +55,16 @@ const SUPERVISE = [
 		what: 'An app update that asks for new permissions waits for your review.',
 	},
 	{ id: 'security.app-lock', name: 'App lock', what: 'Lock Ikenga when you step away, with a PIN or your passphrase.' },
+	{
+		id: 'chi.conversations',
+		name: 'Conversations',
+		what: 'Read and continue a session without its terminal, on the desktop or a paired phone, and answer its requests in place.',
+	},
+	{
+		id: 'security.permission-rules',
+		name: 'Permission rules',
+		what: 'See what Claude Code never asks about and what it always refuses, and which settings file each rule is in.',
+	},
 ];
 const GIT = [
 	{
@@ -63,12 +73,22 @@ const GIT = [
 		what: 'See the files each agent changes as it changes them.',
 	},
 	{
+		id: 'workspace.changes',
+		name: 'Changes tab',
+		what: 'See what changed in a project, listed under the session that changed it. Choose what goes in the next commit, commit it, and revert what you do not want.',
+	},
+	{
+		id: 'terminal.replay',
+		name: 'Session replay',
+		what: 'Go through a Claude session step by step: what you wrote, the files it read and edited, and the commands it ran.',
+	},
+	{
 		id: 'apps.git',
 		name: 'Git app',
 		what: 'Review changes, read history and work in branches and worktrees without leaving Ikenga.',
 	},
 ];
-// The six team features released in 0.19.0, each in beta. Descriptions match the home page's.
+// The team features that need a server, each in beta. Descriptions match the home page's.
 const SERVER_FEATURES = [
 	{
 		id: 'server.multi-user',
@@ -83,7 +103,7 @@ const SERVER_FEATURES = [
 	{
 		id: 'access.permission-routing',
 		name: 'Permission routing',
-		what: 'A paired phone or laptop can answer permission requests from the agents in your desktop app. Choose whether those requests are answered on this device only or on any paired device. Each device’s access level caps what it may approve.',
+		what: 'A paired phone or laptop can answer permission requests from your agents, in your desktop app or on a server. Choose whether those requests are answered on this device only or on any paired device. Each device’s access level caps what it may approve.',
 	},
 	{
 		id: 'access.members',
@@ -100,12 +120,17 @@ const SERVER_FEATURES = [
 		name: 'Per-person secrets',
 		what: 'Each person on a multi-user server keeps their own secrets, separate from everyone else’s.',
 	},
+	{
+		id: 'access.file-links',
+		name: 'Outside links to a file',
+		what: 'Share one of your own files with someone who has no account, by a link you can give a passcode and an end date, and revoke at any time.',
+	},
 ];
 SERVER_FEATURES.forEach((f) => feature(f.id, ['beta']));
-// "On a server you build and run yourself" shows while the server's truth row
+// "On a server you install and run yourself" shows while the server's truth row
 // says it is not part of the desktop download, and drops once it ships as one.
 const selfBuilt = server.limits.some((l) => /not part of the desktop download/i.test(l));
-const SERVER_WHERE = selfBuilt ? 'On a server you build and run yourself.' : undefined;
+const SERVER_WHERE = selfBuilt ? 'On a server you install and run yourself.' : undefined;
 
 const NEXT = [
 	{ id: 'access.oidc-sign-in', text: 'Sign in with your identity provider (OpenID Connect).' },
@@ -139,7 +164,7 @@ const EXPLORING = [
 		<p class="lede">
 			Open source and run by you. Paid support is in early access. Today Ikenga shows each agent session's permission
 			requests, cost and tool calls in one place. People, devices and an audit log come with a multi-user server that
-			you build and run yourself, and each of those is in beta.
+			you install and run yourself, and each of those is in beta.
 		</p>
 		<div class="cta-row">
 			<a class="btn btn-quiet" href={contactHref('team')}>Talk to us</a>
@@ -157,8 +182,9 @@ const EXPLORING = [
 			let you pick a session up again by name, hold it or take it over.
 		</p>
 		<p class="limits">
-			Permission cards work with Claude Code; other engines apply their own rules. Figures an engine does not report
-			show as a dash.
+			In a terminal, permission cards work with Claude Code; other engines apply their own rules there. Claude terminals
+			that Ikenga starts work without asking unless you choose "Asks first" in Settings. In a conversation, Claude Code,
+			Codex and OpenCode ask before they run commands or edit files. Figures an engine does not report show as a dash.
 		</p>
 		<FeatureRows items={SUPERVISE} label="Supervising agents" />
 		<div class="inline-only"><AskCard /></div>
@@ -184,9 +210,9 @@ const EXPLORING = [
 		{
 			selfBuilt && (
 				<p>
-					<strong>Today you build and run it yourself.</strong> It needs a Linux host, where it runs as root under systemd
-					and gives each person their own Unix user. It is not part of the desktop download, and device pairing needs it
-					too. Each feature below is in beta.
+					<strong>Today you install and run it yourself.</strong> Each release attaches the server for Linux. It needs a
+					Linux host, where it runs as root under systemd and gives each person their own Unix user. It is not part of
+					the desktop download, and device pairing needs it too. Each feature below is in beta.
 				</p>
 			)
 		}

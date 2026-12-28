@@ -36,25 +36,29 @@
     "since": "0.11.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.11.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "A folder with more than 500 entries shows the first 500, with a way to show more."
+    ],
     "audiences": [
       "individuals"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "workspace.dashboard",
     "area": "workspace",
-    "plain_name": "Project dashboard with a daily address",
+    "plain_name": "Project home",
     "status": "beta",
     "since": "0.14.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.14.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "From 0.33.0 Home replaces the daily address. The widget canvas is behind Customize."
+    ],
     "audiences": [
       "individuals"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "workspace.onboarding",
@@ -64,11 +68,13 @@
     "since": "0.14.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.14.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "From 0.33.0 first run is one page: check your engine, choose a folder and start a session. Theme, shortcuts and apps are set later, in Settings and Ngwa."
+    ],
     "audiences": [
       "individuals"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "workspace.settings",
@@ -83,21 +89,23 @@
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "workspace.notifications",
     "area": "workspace",
-    "plain_name": "Notification centre",
+    "plain_name": "Needs you panel and notifications",
     "status": "beta",
     "since": "0.14.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.14.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "From 0.33.0 the Needs you button in the title row replaces the bell: it counts every request, problem and failure waiting on you, across all projects."
+    ],
     "audiences": [
       "individuals"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "workspace.automations",
@@ -117,17 +125,109 @@
   {
     "id": "workspace.restore",
     "area": "workspace",
-    "plain_name": "Backup restore wizard",
+    "plain_name": "Backup and restore",
     "status": "beta",
     "since": "0.14.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.14.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "A restore brings back your settings (from 0.39.0) and your own shortcuts and actions (from 0.42.0). It shows what would change first, and makes a backup of what is here before it replaces anything.",
+      "An older Ikenga cannot restore a backup that holds your own shortcuts or actions.",
+      "Folders outside your home folder are not moved when a backup is restored on another computer; Ikenga tells you which."
+    ],
     "audiences": [
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "workspace.search",
+    "area": "workspace",
+    "plain_name": "One search for sessions, files, artifacts, actions and settings",
+    "status": "shipped",
+    "since": "0.33.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.33.0",
+    "scope": "desktop",
+    "limits": [
+      "Message search covers what you and the agent said. Commands, their output and the agent's reasoning are not searched.",
+      "Searching inside files stops after 5 seconds or 1,000 lines and says so. Files over 1 MB and files that are not text are skipped."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "workspace.changes",
+    "area": "workspace",
+    "plain_name": "Changes tab: review, stage, commit and revert",
+    "status": "beta",
+    "since": "0.33.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.33.0",
+    "scope": "desktop",
+    "limits": [
+      "Nothing is pushed: a commit stays on your computer until you push it yourself.",
+      "On Windows the tab arrived in 0.40.0 and staging, committing and reverting in 0.41.0. Projects in a network folder or in WSL cannot be read yet.",
+      "During a merge or a rebase the tab only shows.",
+      "In a shared project, a member who may change files can commit (from 0.35.0). That commit is not signed and runs none of the project's own checks."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "workspace.file-history",
+    "area": "workspace",
+    "plain_name": "File history with restore",
+    "status": "shipped",
+    "since": "0.35.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.35.0",
+    "scope": "desktop",
+    "limits": [
+      "Restoring a version first saves the file as it is now, and refuses if the file changed since you looked."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "workspace.file-viewers",
+    "area": "workspace",
+    "plain_name": "Viewers for PDF, Word, spreadsheets and tables",
+    "status": "shipped",
+    "since": "0.38.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.38.0",
+    "scope": "desktop",
+    "limits": [
+      "A file over 25 MB is not previewed; it shows a Download button instead.",
+      "Older .doc, PowerPoint and OpenDocument files, and HEIC, HEIF and TIFF images, cannot be previewed.",
+      "Files that OneDrive or iCloud keeps online are downloaded only when you say so."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "workspace.todos",
+    "area": "workspace",
+    "plain_name": "To-dos and scratchpads",
+    "status": "shipped",
+    "since": "0.33.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.33.0",
+    "scope": "desktop",
+    "limits": [
+      "Desktop app only: the browser version says so.",
+      "An agent cannot replace words you wrote in a to-do or scratchpad without having read them first."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "updates.in-app",
@@ -195,12 +295,14 @@
     "since": "0.11.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.11.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "A message is sent to an agent only when the agent can take it. If it may be asking you something, the message stays with you."
+    ],
     "audiences": [
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "chi.runtime",
@@ -237,6 +339,27 @@
     "last_verified": "2026-10-02"
   },
   {
+    "id": "chi.conversations",
+    "area": "chi",
+    "plain_name": "Conversations with an agent, on the desktop and the phone",
+    "status": "beta",
+    "since": "0.33.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.33.0",
+    "scope": "desktop",
+    "limits": [
+      "Off until you turn it on in Settings, Engines.",
+      "Runs on Claude Code, OpenCode and Codex.",
+      "While a conversation is open in a terminal, every device can read it but none can write to it, and the engine's own permission rules apply there.",
+      "\"Skip all permissions\" runs everything without asking, for one conversation. It cannot be turned on from a linked phone (from 0.36.0).",
+      "An attachment can be up to 25 MB."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
     "id": "chi.engines",
     "area": "chi",
     "plain_name": "Choice of coding engine",
@@ -251,7 +374,7 @@
       "individuals",
       "builders"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "terminal.continuity",
@@ -261,11 +384,13 @@
     "since": "0.10.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.10.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "With \"Open terminals again after a restart\" off, an agent waits for you to choose Resume or Start fresh."
+    ],
     "audiences": [
       "individuals"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "terminal.navigation",
@@ -323,13 +448,15 @@
     "scope": "desktop",
     "limits": [
       "Only terminals that Ikenga starts are tracked; a claude started by hand in another shell is not.",
-      "Holding a tool call until you decide is opt-in for each terminal and off by default."
+      "Claude terminals that Ikenga starts work without asking unless you choose \"Asks first\" in Settings, Terminal (the choice is there from 0.37.0).",
+      "Answering a terminal's permission requests from Ikenga is one switch for all terminals, and is off until you turn it on.",
+      "A request nobody answers in five minutes stays in the terminal. It is never allowed for you."
     ],
     "audiences": [
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "terminal.git-ledger",
@@ -345,7 +472,43 @@
     "audiences": [
       "individuals"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "terminal.replay",
+    "area": "terminal",
+    "plain_name": "Step-by-step replay of a Claude session",
+    "status": "shipped",
+    "since": "0.43.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.43.0",
+    "scope": "desktop",
+    "limits": [
+      "Claude Code sessions only.",
+      "Replay reads the record Claude Code keeps on your computer. Claude Code deletes these records after 30 days unless you changed that.",
+      "People you share a project with cannot see a replay.",
+      "On Windows, sessions in WSL that began before 0.43.0 cannot be shown."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "terminal.wsl-health",
+    "area": "terminal",
+    "plain_name": "WSL network health checks",
+    "status": "shipped",
+    "since": "0.22.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.22.0",
+    "scope": "desktop",
+    "limits": [
+      "Windows only.",
+      "Restarting WSL networking needs one administrator prompt."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "ngwa.store",
@@ -361,7 +524,7 @@
       "individuals",
       "builders"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "ngwa.installed",
@@ -388,13 +551,15 @@
     "since": "0.17.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.17.0",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "From 0.33.0 the install sheet has no boxes to tick: \"Allow and install\" agrees to everything listed. If the list cannot be read in full, you cannot install."
+    ],
     "audiences": [
       "individuals",
       "builders",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "ngwa.git-install",
@@ -435,12 +600,14 @@
     "since": "0.18.3",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.18.3",
     "scope": "desktop",
-    "limits": [],
+    "limits": [
+      "From 0.33.0 this is the System check in Ngwa. A place that did not answer is never counted as fine."
+    ],
     "audiences": [
       "individuals",
       "builders"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "ngwa.trusted-tier",
@@ -503,6 +670,25 @@
     "last_verified": "2026-10-02"
   },
   {
+    "id": "ngwa.isolation",
+    "area": "ngwa",
+    "plain_name": "Apps kept apart from Ikenga and from each other",
+    "status": "shipped",
+    "since": "0.34.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.34.0",
+    "scope": "desktop",
+    "limits": [
+      "An app with a page or a program of its own can contact any website. The install sheet shows the sites it names; Ikenga does not limit that.",
+      "An app's programs have access to your files. The folders an app names are only what it says it uses."
+    ],
+    "audiences": [
+      "individuals",
+      "teams",
+      "builders"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
     "id": "vault.passphrase",
     "area": "vault",
     "plain_name": "Passphrase vault",
@@ -528,13 +714,33 @@
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.16.1",
     "scope": "desktop",
     "limits": [
-      "Work already running keeps running while the app is locked; the lock screen lists it."
+      "Work already running keeps running while the app is locked; the lock screen lists it.",
+      "Notifications still show their text while Ikenga is locked on your computer.",
+      "On a server, the lock is per account and the server enforces it (from 0.26.5)."
     ],
     "audiences": [
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "security.permission-rules",
+    "area": "security",
+    "plain_name": "Permission rules you can see and edit",
+    "status": "shipped",
+    "since": "0.33.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.33.0",
+    "scope": "desktop",
+    "limits": [
+      "Covers Claude Code's rules: what it never asks about and what it always refuses.",
+      "\"Always for this project\" covers only the exact request, and is saved in your own settings file for that project. For a web page it covers the whole site."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "actions.custom",
@@ -598,6 +804,25 @@
     "last_verified": "2026-10-02"
   },
   {
+    "id": "artifacts.review",
+    "area": "artifacts",
+    "plain_name": "Artifact page with comments, text edits and version compare",
+    "status": "beta",
+    "since": "0.34.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.34.0",
+    "scope": "desktop",
+    "limits": [
+      "Pages up to 10 MB can be edited.",
+      "An edit that cannot be put in the file, such as text a script draws, is kept and shown so you can copy it.",
+      "Stars, and a kind you set, are kept in the app. Renaming a file outside Ikenga loses them."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
     "id": "server.headless",
     "area": "server",
     "plain_name": "Headless server for one user",
@@ -606,15 +831,17 @@
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.8.1",
     "scope": "single-user-server",
     "limits": [
-      "Not part of the desktop download: you build and deploy the server yourself.",
-      "Access is by the server's shared token, or by pairing a device (pairing is new in 0.19.0).",
-      "The Devices screen shows how the server is exposed to the network, read-only; it does not change it."
+      "Not part of the desktop download: you install it on a Linux host from the server tarball attached to each release (from 0.19.4), and run it yourself.",
+      "The server speaks plain HTTP. Reach it over a private network, or put an HTTPS proxy in front.",
+      "Access is by the server's shared token, or by pairing a device.",
+      "A server does not include apps, and apps that run in the browser are not available on a server yet.",
+      "To-dos and scratchpads are in the desktop app only."
     ],
     "audiences": [
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "bridge.local-api",
@@ -625,12 +852,12 @@
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.2.4",
     "scope": "desktop",
     "limits": [
-      "The bridge API level has changed in several releases (3 in 0.12.0, 4 in 0.15.0, 5 in 0.16.0); treat its routes as unstable."
+      "The bridge API level has changed in several releases (3 in 0.12.0, 4 in 0.15.0, 5 in 0.16.0, 6 in 0.34.0); treat its routes as unstable."
     ],
     "audiences": [
       "builders"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "bridge.claude-ide",
@@ -661,12 +888,65 @@
       "Members of one organisation share the server and are mutually trusted; it is not built for untrusted tenants.",
       "Sign-in is by username and password; single sign-on is not available yet.",
       "The server needs a Linux host: it runs as root under systemd and gives each person their own Unix user.",
-      "Not part of the desktop download: you build and deploy the server yourself."
+      "Not part of the desktop download: you install it on a Linux host from the server tarball attached to each release (from 0.19.4), and run it yourself."
     ],
     "audiences": [
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "server.updates",
+    "area": "server",
+    "plain_name": "Server updates from the browser",
+    "status": "beta",
+    "since": "0.21.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.21.0",
+    "scope": "single-user-server",
+    "limits": [
+      "Admins only. By default the server only tells you a release is available; you start the update.",
+      "An update runs a health check and rolls back if it fails.",
+      "Needs the update units that the server's provisioning script installs."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "server.installable-client",
+    "area": "server",
+    "plain_name": "Installable browser app with push notifications",
+    "status": "beta",
+    "since": "0.21.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.21.0",
+    "scope": "single-user-server",
+    "limits": [
+      "Push covers permission requests, finished and failed runs, invites and pairing, and available updates for admins.",
+      "Installing the app and push both need HTTPS in front of the server."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "server.health",
+    "area": "server",
+    "plain_name": "Server health for admins",
+    "status": "beta",
+    "since": "0.25.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.25.0",
+    "scope": "single-user-server",
+    "limits": [
+      "Admins only, in a browser. The desktop app does not show it."
+    ],
+    "audiences": [
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "access.device-pairing",
@@ -678,13 +958,13 @@
     "scope": "single-user-server",
     "limits": [
       "Pairing is covered by automated tests; a check with a real phone over Tailscale is still to come.",
-      "Behind a reverse proxy such as Caddy or tailscale serve, pairing a phone can fail with a \"cookie_rejected\" message, because the server sees the proxy's address."
+      "Behind a reverse proxy, the server must be told which proxies to trust, or every device shares the proxy's address. Behind a plain-HTTP proxy, pairing a phone can still fail with a \"cookie_rejected\" message."
     ],
     "audiences": [
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "access.permission-routing",
@@ -695,12 +975,14 @@
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.19.0",
     "scope": "multi-user-server",
     "limits": [
-      "Today a paired device can answer permission requests raised by the desktop app. On a multi-user server the routing rules are built and tested, but the server's agent engines do not raise permission requests yet."
+      "A paired device can answer permission requests raised by the desktop app. On a server, requests come from Claude terminals (from 0.24.0) and from conversations.",
+      "On a multi-user server each person's requests stay in their own account. A project member can answer only requests that belong to the project they were invited to.",
+      "A request nobody answers is never allowed for you."
     ],
     "audiences": [
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "access.members",
@@ -714,12 +996,33 @@
       "The spend cap is shown but not enforced.",
       "Invites are links you copy and send yourself; Ikenga does not send email.",
       "Ownership cannot be transferred yet.",
-      "Work done through a share never uses the owner's secrets."
+      "Work done through a share never uses the owner's secrets.",
+      "Someone invited to one file whose role answers requests can answer them for the whole project; the invitation says so.",
+      "A role that can change files can change scripts that you or your agents run."
     ],
     "audiences": [
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
+  },
+  {
+    "id": "access.file-links",
+    "area": "access",
+    "plain_name": "Outside links to one file",
+    "status": "beta",
+    "since": "0.32.0",
+    "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.32.0",
+    "scope": "multi-user-server",
+    "limits": [
+      "Off unless the person who runs the server turns it on.",
+      "A link is shown once, when it is made. Copy it then.",
+      "A link can only point at a file your own account owns.",
+      "Repeated wrong passcodes lock a link for an hour."
+    ],
+    "audiences": [
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "access.audit-log",
@@ -731,12 +1034,14 @@
     "scope": "multi-user-server",
     "limits": [
       "Export to external logging tools is not available.",
-      "Removing only the newest entries from the log may not be detected."
+      "Removing only the newest entries from the log may not be detected.",
+      "What you do in the desktop app itself is not recorded. The log page says what else is not.",
+      "A message sent to an agent is recorded with who sent it, from which device and to which session, never its words."
     ],
     "audiences": [
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "vault.member-secrets",
@@ -748,13 +1053,12 @@
     "scope": "multi-user-server",
     "limits": [
       "Secrets are sealed under a key the server operator holds; a lost key cannot be recreated, so back it up.",
-      "A secret value can be at most 64 KiB, and one person's store at most 8 MiB; a write past either is refused.",
-      "There is no command to rotate the server's key yet."
+      "A secret value can be at most 64 KiB, and one person's store at most 8 MiB; a write past either is refused."
     ],
     "audiences": [
       "teams"
     ],
-    "last_verified": "2026-10-03"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "engines.claude-code",
@@ -764,9 +1068,15 @@
     "since": "0.7.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga/releases/tag/v0.7.0",
     "scope": "desktop",
-    "limits": ["Uses your own Claude Code installation and sign-in."],
-    "audiences": ["individuals", "teams"],
-    "last_verified": "2026-10-02"
+    "limits": [
+      "Uses your own Claude Code installation and sign-in.",
+      "Unless you pick a model, Ikenga starts Claude on Sonnet 5.6 for Chi and terminals, and on Opus 5.6 for planning."
+    ],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "engines.codex",
@@ -778,10 +1088,14 @@
     "scope": "desktop",
     "limits": [
       "Uses your own Codex command-line tool and sign-in.",
-      "Ikenga's permission cards work with Claude Code only; this engine applies its own rules."
+      "In a conversation, commands, edits and tool servers ask first (from 0.33.0). In a terminal, Codex applies its own rules.",
+      "On Windows, conversations on Codex need WSL."
     ],
-    "audiences": ["individuals", "teams"],
-    "last_verified": "2026-10-02"
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "engines.antigravity",
@@ -795,7 +1109,10 @@
       "Uses your own Antigravity command-line tool (agy) and sign-in.",
       "Ikenga's permission cards work with Claude Code only; this engine applies its own rules."
     ],
-    "audiences": ["individuals", "teams"],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -811,7 +1128,10 @@
       "A session cannot be resumed after you restart Ikenga; it says so instead of starting over.",
       "Text only: no file or image input, and it does not run tools or MCP servers itself."
     ],
-    "audiences": ["individuals", "teams"],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -826,10 +1146,13 @@
       "Experimental engine; behaviour may change between releases.",
       "Each message starts a new run: it cannot resume an earlier session.",
       "Uses your own OpenCode installation.",
-      "Ikenga's permission cards work with Claude Code only; this engine applies its own rules."
+      "In a conversation, commands and edits ask first (from 0.33.0). In a terminal, OpenCode applies its own rules."
     ],
-    "audiences": ["individuals", "builders"],
-    "last_verified": "2026-10-02"
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "engines.pi",
@@ -845,7 +1168,10 @@
       "Uses your own Pi installation.",
       "Ikenga's permission cards work with Claude Code only; this engine applies its own rules."
     ],
-    "audiences": ["individuals", "builders"],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -860,7 +1186,9 @@
       "Needs FFmpeg, Chrome or Chromium, and Bun installed on your computer; the Studio setup-check skill reports what is missing.",
       "AI image and video generation uses your own fal.ai key and stops at a per-project spend ceiling."
     ],
-    "audiences": ["individuals"],
+    "audiences": [
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -877,7 +1205,10 @@
       "You get the whole transcript when it finishes; there is no live transcript yet.",
       "An OpenAI key saved for transcription is stored unencrypted on disk; the environment variable avoids that."
     ],
-    "audiences": ["individuals", "teams"],
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -888,8 +1219,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/pkg-git/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Can occasionally fail to start when Ikenga is busy booting."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Can occasionally fail to start when Ikenga is busy booting."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -903,7 +1239,9 @@
     "limits": [
       "Shows the website inside Ikenga: it uses your own account and needs a network connection."
     ],
-    "audiences": ["individuals"],
+    "audiences": [
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -917,7 +1255,9 @@
     "limits": [
       "Shows the website inside Ikenga: it uses your own account and needs a network connection."
     ],
-    "audiences": ["individuals"],
+    "audiences": [
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -931,7 +1271,9 @@
     "limits": [
       "Shows the website inside Ikenga: it uses your own account and needs a network connection."
     ],
-    "audiences": ["individuals"],
+    "audiences": [
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -942,8 +1284,12 @@
     "since": "0.1.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/pkg-wikipedia/v/0.1.0",
     "scope": "desktop",
-    "limits": ["Shows the website inside Ikenga and needs a network connection."],
-    "audiences": ["individuals"],
+    "limits": [
+      "Shows the website inside Ikenga and needs a network connection."
+    ],
+    "audiences": [
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -953,12 +1299,15 @@
     "status": "exploring",
     "scope": "desktop",
     "limits": [
-      "Installable today, but not yet set up for a first-time user: new tasks carry a fixed placeholder owner instead of you.",
+      "Installable today. From Tasks 0.9.0 a first run starts empty, and new tasks are recorded under your own name.",
       "Stored on this computer only."
     ],
-    "fresh_install_ready": false,
-    "audiences": ["individuals", "teams"],
-    "last_verified": "2026-10-02"
+    "fresh_install_ready": true,
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "apps.sales",
@@ -967,13 +1316,15 @@
     "status": "exploring",
     "scope": "desktop",
     "limits": [
-      "Installable today, but a first run shows sample deals that are not yours.",
-      "Adding a deal goes through an AI session; there is no form yet.",
+      "Installable today. From Sales 0.5.0 a first run starts empty, and a form adds a deal without an AI session.",
       "Stored on this computer only."
     ],
-    "fresh_install_ready": false,
-    "audiences": ["individuals", "teams"],
-    "last_verified": "2026-10-02"
+    "fresh_install_ready": true,
+    "audiences": [
+      "individuals",
+      "teams"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "apps.finance",
@@ -987,7 +1338,9 @@
       "Stored on this computer only."
     ],
     "fresh_install_ready": false,
-    "audiences": ["teams"],
+    "audiences": [
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1001,7 +1354,9 @@
       "Stored on this computer only."
     ],
     "fresh_install_ready": false,
-    "audiences": ["teams"],
+    "audiences": [
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1016,7 +1371,9 @@
       "Stored on this computer only."
     ],
     "fresh_install_ready": false,
-    "audiences": ["teams"],
+    "audiences": [
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1030,7 +1387,9 @@
       "Stored on this computer only."
     ],
     "fresh_install_ready": false,
-    "audiences": ["teams"],
+    "audiences": [
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1045,7 +1404,9 @@
       "Stored on this computer only."
     ],
     "fresh_install_ready": false,
-    "audiences": ["teams"],
+    "audiences": [
+      "teams"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1056,8 +1417,13 @@
     "since": "0.1.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/mcp-iyke/v/0.1.0",
     "scope": "desktop",
-    "limits": ["Works only while Ikenga is running on the same computer."],
-    "audiences": ["builders", "individuals"],
+    "limits": [
+      "Works only while Ikenga is running on the same computer."
+    ],
+    "audiences": [
+      "builders",
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1068,9 +1434,15 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/mcp-browser/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Works only while Ikenga is running.", "Cannot take screenshots yet."],
-    "audiences": ["builders", "individuals"],
-    "last_verified": "2026-10-02"
+    "limits": [
+      "Works only while Ikenga is running.",
+      "Cannot take screenshots yet."
+    ],
+    "audiences": [
+      "builders",
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "mcp.devin",
@@ -1080,8 +1452,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/mcp-devin/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Needs the Devin command-line tool installed and signed in."],
-    "audiences": ["builders", "individuals"],
+    "limits": [
+      "Needs the Devin command-line tool installed and signed in."
+    ],
+    "audiences": [
+      "builders",
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1096,7 +1473,10 @@
       "Needs Google Chrome and Node installed.",
       "Setup is documented as an npm install plus an environment variable."
     ],
-    "audiences": ["builders", "individuals"],
+    "audiences": [
+      "builders",
+      "individuals"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1107,9 +1487,33 @@
     "since": "0.3.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/skill-groundwork/v/0.3.0",
     "scope": "desktop",
-    "limits": ["Written for Claude Code."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Written for Claude Code."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
+  },
+  {
+    "id": "skills.akuko",
+    "area": "skills",
+    "plain_name": "Akuko: story to short film skill",
+    "status": "beta",
+    "since": "0.7.0",
+    "ref_public": "https://www.npmjs.com/package/@ikenga/skill-akuko/v/0.7.0",
+    "scope": "desktop",
+    "limits": [
+      "A v0.x release: the project format and the actions can change between minor versions.",
+      "Paid generation runs only with your own provider keys, under a budget cap you set, after you approve each estimate.",
+      "It hands the approved media and a timeline to DaVinci Resolve. It does not render a finished MP4, and picture lock is not built.",
+      "Preview and rough cuts need FFmpeg."
+    ],
+    "audiences": [
+      "individuals"
+    ],
+    "last_verified": "2026-12-28"
   },
   {
     "id": "skills.thunderbird",
@@ -1119,8 +1523,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/skill-thunderbird/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Needs Thunderbird with a local mail profile on the same computer."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Needs Thunderbird with a local mail profile on the same computer."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1132,7 +1541,10 @@
     "ref_public": "https://www.npmjs.com/package/@ikenga/storyboard-workflow/v/0.2.0",
     "scope": "desktop",
     "limits": [],
-    "audiences": ["individuals", "builders"],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1143,8 +1555,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/studio-archetypes/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Works through the Studio app."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Works through the Studio app."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1155,8 +1572,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/studio-beat-detect/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Needs Python 3; the optional librosa library improves the analysis."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Needs Python 3; the optional librosa library improves the analysis."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1167,8 +1589,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/studio-breakdown/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Works through the Studio app."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Works through the Studio app."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1180,7 +1607,10 @@
     "ref_public": "https://www.npmjs.com/package/@ikenga/studio-doctor/v/0.2.0",
     "scope": "desktop",
     "limits": [],
-    "audiences": ["individuals", "builders"],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1191,8 +1621,13 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/studio-toolchain/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Works through the Studio app."],
-    "audiences": ["individuals", "builders"],
+    "limits": [
+      "Works through the Studio app."
+    ],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1204,7 +1639,10 @@
     "ref_public": "https://www.npmjs.com/package/@ikenga/video-script-structure/v/0.2.0",
     "scope": "desktop",
     "limits": [],
-    "audiences": ["individuals", "builders"],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1216,7 +1654,10 @@
     "ref_public": "https://github.com/ikenga-hq/ikenga-artifact-builder/releases/tag/v0.1.0",
     "scope": "desktop",
     "limits": [],
-    "audiences": ["individuals", "builders"],
+    "audiences": [
+      "individuals",
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1227,8 +1668,12 @@
     "since": "0.2.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/cli/v/0.2.0",
     "scope": "desktop",
-    "limits": ["Needs Bun installed."],
-    "audiences": ["builders"],
+    "limits": [
+      "Needs Bun installed."
+    ],
+    "audiences": [
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1243,7 +1688,9 @@
       "Built from source with Rust (cargo install); there are no prebuilt downloads yet.",
       "Controls a running Ikenga window; it does nothing on its own."
     ],
-    "audiences": ["builders"],
+    "audiences": [
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1254,8 +1701,12 @@
     "since": "0.1.0",
     "ref_public": "https://github.com/ikenga-hq/ikenga-registry/releases/tag/v0.1.0",
     "scope": "desktop",
-    "limits": ["The index lists only packages Ikenga publishes itself today."],
-    "audiences": ["builders"],
+    "limits": [
+      "The index lists only packages Ikenga publishes itself today."
+    ],
+    "audiences": [
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1266,8 +1717,12 @@
     "since": "0.3.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/contract/v/0.3.0",
     "scope": "desktop",
-    "limits": ["Pre-1.0: the interface can change between releases."],
-    "audiences": ["builders"],
+    "limits": [
+      "Pre-1.0: the interface can change between releases."
+    ],
+    "audiences": [
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1278,8 +1733,12 @@
     "since": "0.1.0",
     "ref_public": "https://www.npmjs.com/package/@ikenga/tokens/v/0.1.0",
     "scope": "desktop",
-    "limits": ["Pre-1.0: names and values can change between releases."],
-    "audiences": ["builders"],
+    "limits": [
+      "Pre-1.0: names and values can change between releases."
+    ],
+    "audiences": [
+      "builders"
+    ],
     "last_verified": "2026-10-02"
   },
   {
@@ -1311,7 +1770,7 @@
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "install.signed-installers",
@@ -1326,7 +1785,7 @@
       "individuals",
       "teams"
     ],
-    "last_verified": "2026-10-02"
+    "last_verified": "2026-12-28"
   },
   {
     "id": "access.scim",

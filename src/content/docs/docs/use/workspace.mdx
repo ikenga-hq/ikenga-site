@@ -1,0 +1,104 @@
+---
+title: A tour of the workspace
+description: Home, Needs you, search, conversations, the Changes tab, file history, viewers, replay and backups, each with its status and limits.
+---
+
+import FeatureStatus from '../../../../components/docs/FeatureStatus.astro';
+
+This page walks through the parts of the desktop app you use every day. Each part shows its status, the release it arrived in, and its limits. Those lines are read from the same data the rest of the site is checked against.
+
+## Home and Needs you
+
+**Home** opens on what needs you. Below that is a place to give the next instruction, then what is working now, what came out today, what is next and what is scheduled. With nothing going on it asks "What should happen next?" and lists the sessions you can resume. The widget canvas from earlier releases is behind **Customize**.
+
+<FeatureStatus id="workspace.dashboard" />
+
+The **Needs you** button in the title row counts every permission request, problem and failure waiting on you, across all projects. Open its panel with Ctrl+Shift+U (⌘⇧U on a Mac). The panel shows the whole command behind a request and how long you have left to answer. It works from the keyboard: the arrow keys move, A allows, D denies, Enter opens and Escape puts you back where you were.
+
+<FeatureStatus id="workspace.notifications" />
+
+## Search
+
+Search (Ctrl+K or ⌘K, or the box in the title row) finds sessions, files, artifacts, actions and settings in one list.
+
+- Enter opens. Ctrl+Enter (⌘Enter) opens in a new pane beside this one. Shift+Enter starts a session with what you typed.
+- Start with `>` for actions only, `@` for sessions or `/` for files.
+- When conversations are on, a Messages group finds what was said in them, in every project.
+
+The search on top of the Project sidebar finds files and folders by name. Choose "Inside files" to list the lines that hold your text.
+
+<FeatureStatus id="workspace.search" />
+
+## Sessions and conversations
+
+Chi lists every session under Needs you, Working or Quiet, with the longest wait first. Pick one to open its terminal and see its open request, time, cost, context and the files it changed.
+
+A **conversation** lets you read and continue a session without its terminal, on the desktop or on a paired phone. The agent keeps working when you close the device, and you can pick the session up on another one. You approve commands and answer questions in place, or from the notification. A conversation can move to a terminal and come back.
+
+Each conversation has a permission mode: **Ask first**, **Accept edits**, **Auto**, **Plan only** or **Skip all permissions**.
+
+<FeatureStatus id="chi.conversations" />
+
+In a terminal, Ikenga's permission cards work with Claude Code. You choose whether Claude terminals ask first in **Settings, Terminal**, and whether you can answer their requests from Ikenga with **Answer from Ikenga**.
+
+<FeatureStatus id="terminal.permission-inbox" />
+
+**Settings, Permissions** lists what Claude Code never asks about and what it always refuses, and says which settings file each rule is in.
+
+<FeatureStatus id="security.permission-rules" />
+
+## Replay
+
+A Claude terminal has a **Replay** button, while it runs and after it has ended. On the left are the steps with their times: what you wrote, the files read and edited, and the commands and whether they worked. Pick one to see it in full. You can show only changes, commands or what failed, and find any word in the session. Replay runs nothing again.
+
+<FeatureStatus id="terminal.replay" />
+
+## Changes, commits and file history
+
+The **Changes** tab shows what changed in a project. Files are listed under the session that changed them, where that is known. Tick a file, or single parts of it, to put it in the next commit. A tick is git's own staging, so what you stage in a terminal shows here too. Commit runs your project's own hooks and signing. Reverting saves a full copy first, and Undo puts it back.
+
+<FeatureStatus id="workspace.changes" />
+
+**File history**, in a file's ⋯ menu, shows every commit that changed the file and the copies Ikenga saved. "Restore this version" brings a version back, and "Copy to a new file" puts it beside the file.
+
+<FeatureStatus id="workspace.file-history" />
+
+## Viewers
+
+Ikenga opens PDFs, Word documents, spreadsheets, CSV and TSV tables, JSON, Markdown, pictures, audio and video in a pane. Tables can be filtered and sorted, PDFs can be searched through the whole document, and a file that cannot be shown says why.
+
+<FeatureStatus id="workspace.file-viewers" />
+
+## Artifacts
+
+The **Artifacts** page lists every page in the project, with search, a filter for each kind, stars and a preview. An artifact and its versions are one row. Open one to look at it, comment on it or edit its text, at desktop, tablet or phone width. Compare shows what differs between two versions in words.
+
+<FeatureStatus id="artifacts.review" />
+
+## To-dos, scratchpads and automations
+
+To-dos are grouped by blocked, in progress and open. Scratchpads open beside their list. If an agent writes in one while you type, both texts are kept and you choose. Automations put what failed first, with what the last run printed.
+
+<FeatureStatus id="workspace.todos" />
+<FeatureStatus id="workspace.automations" />
+
+## Panes and tabs
+
+Closing a tab does not end what runs in it. If an agent or a command is still running, Ikenga asks whether to keep it running, end it or cancel. What you keep running is listed under "Running, not open here". Maximise one pane with Ctrl+Shift+Enter (⌘⇧↩ on a Mac). Quitting asks first when anything is still running or unsaved.
+
+## Backup and restore
+
+A backup works on another computer. Before a restore replaces anything, Ikenga shows what would change, and it first makes a backup of what is here so you can go back. A restore goes in whole or not at all.
+
+<FeatureStatus id="workspace.restore" />
+
+## On Windows
+
+The Changes tab, file history and the Project sidebar's search work on Windows. If your engines run inside WSL, Ikenga checks WSL's network before it starts a session there, names the cause when it is broken, and offers a fix.
+
+<FeatureStatus id="terminal.wsl-health" />
+
+## Next
+
+- **[Engines →](/docs/use/engines/)** — which coding agents Ikenga drives, and how ready each one is.
+- **[Running an Ikenga server →](/docs/operate/)** — reach your workspace from a browser or a phone, or share one with a team.
