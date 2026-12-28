@@ -82,9 +82,49 @@ To-dos are grouped by blocked, in progress and open. Scratchpads open beside the
 <FeatureStatus id="workspace.todos" />
 <FeatureStatus id="workspace.automations" />
 
+## Ngwa: installing and managing apps
+
+Ngwa is one list. What needs attention is on top, each item once with everything wrong with it, and the rest is grouped by kind.
+
+- **Installing** asks on one sheet: what the app will be able to do, in plain words, with the exact program, folder, site or key beside each, and whether it works in this project or in every project. An update that asks for something new shows only that.
+- **Compare across projects** shows what is on in each project, or in each engine.
+- **System check** says what is broken, what Ikenga stopped, and which places could not be checked.
+- Without a connection the Store still shows the last list it had. A list that fails its signature is never shown.
+
+<FeatureStatus id="ngwa.install-consent" />
+<FeatureStatus id="ngwa.isolation" />
+
+An app that shows a website has a key in its pane's toolbar for how long you stay signed in: "Stay signed in", "Sign out when Ikenga closes" or "Ask each time". On a Mac there is only "Sign out now" for the moment.
+
+<FeatureStatus id="ngwa.webview" limits={false} />
+
+An installed app that adds a view gets its own icon in the rail. Right-click it and choose "Hide from rail" to hide it. With the outbound app installed, the **Outbox** is one inbox for the drafts your agents want to send: you edit, reschedule, approve or reject each one, and approving sends what you saw.
+
+## Settings
+
+Settings has sixteen pages in four groups: You, Agents, Connections and Ikenga. Search takes you to the control itself.
+
+- **Permissions** lists Claude Code's rules and the file each one is in.
+- **Services** shows every service, what uses it, and whether it is set up. A saved key is never shown; you can only replace or remove it.
+- **Keys** puts shortcut conflicts on top and says which action wins.
+- **Layout** shows, hides and reorders the sections of the Project sidebar.
+- **Storage and backup** has backups, data health and the folders Ikenga may open.
+
+<FeatureStatus id="workspace.settings" limits={false} />
+
+## App lock
+
+App lock hides Ikenga behind a code. The lock screen hides everything behind it, and says how long to wait after too many wrong codes. Turning the lock on offers a copy of the steps for a forgotten code.
+
+If you forget the code, quit Ikenga and delete the file `app-lock.json` from Ikenga's data folder: `~/Library/Application Support/app.ikenga/` on macOS, `%APPDATA%\app.ikenga\` on Windows, `~/.local/share/app.ikenga/` on Linux. Delete only that file. Your work and your secrets are not touched.
+
+<FeatureStatus id="security.app-lock" />
+
 ## Panes and tabs
 
-Closing a tab does not end what runs in it. If an agent or a command is still running, Ikenga asks whether to keep it running, end it or cancel. What you keep running is listed under "Running, not open here". Maximise one pane with Ctrl+Shift+Enter (⌘⇧↩ on a Mac). Quitting asks first when anything is still running or unsaved.
+Closing a tab does not end what runs in it. If an agent or a command is still running, Ikenga asks whether to keep it running, end it or cancel. What you keep running is listed under "Running, not open here". Maximise one pane with Ctrl+Shift+Enter (⌘⇧↩ on a Mac). Quitting asks first when anything is still running or unsaved, and an update is installed only when you restart or quit.
+
+The + menu searches sessions, files and pages, starts a Claude or Codex session or a terminal, and lists what is running but not open.
 
 ## Backup and restore
 

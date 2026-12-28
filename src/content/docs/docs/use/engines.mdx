@@ -82,6 +82,8 @@ The `noop` engine is a reference adapter that returns canned responses. It is us
 
 Unless you pick a model, Ikenga starts Claude Code on **Claude Sonnet 5.6** for Chi and for terminals, and on **Claude Opus 5.6** for a plan session ("Claude terminal (plan)" in the new-tab menu). A model you picked yourself is left as it is, and other engines use their own defaults.
 
+Builders can read the same defaults: `@ikenga/contract` (0.22.0 and later) exports a Claude model catalogue with ids, context windows and prices, and `defaultModelFor(role)` for the `chi`, `pane` and `plan` roles.
+
 ## Conversations
 
 With conversations turned on in **Settings, Engines**, you can read and continue a session as a conversation instead of in a terminal, on the desktop and on a paired phone. Conversations run on Claude Code, OpenCode and Codex. In a conversation these engines ask before they run commands or edit files, whatever rules you saved in the engine itself.

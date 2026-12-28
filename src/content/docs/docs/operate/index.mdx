@@ -98,6 +98,12 @@ Install one of the two units, not both. Each listens on port 4000.
 
 On a multi-user server each person signs in to their own account. You invite people to a project, or to one file, with a role. You pair a phone or another computer with a short code, and each device gets its own access level.
 
+Settings has three views for this: **People**, **Links to files** and **Roles**. **Phone and other devices** shows what each device may do, when it was last seen and what it has open. Pairing is one dialog: the code, then four words to check on both screens, then what the device may do.
+
+To share one file, right-click it in Files and choose **Share…**. Projects other people shared with you are in the project switcher under "Shared with you". In a shared project, a member who may change files can stage, revert and commit in the Changes tab, and nobody but the owner can open its `.git` folder.
+
+The audit log says in sentences what happened, who did it, from where and when, grouped by day. It also says what it does not record.
+
 <FeatureStatus id="access.members" />
 <FeatureStatus id="access.device-pairing" />
 <FeatureStatus id="access.permission-routing" />
@@ -107,6 +113,10 @@ On a multi-user server each person signs in to their own account. You invite peo
 
 ## In the browser and on a phone
 
+A browser tab does most of what the desktop app does: terminals, conversations, files, the Changes tab's branch and status marks, Ngwa for skills and agents, seats and settings. What a server cannot do is labelled "Not available on this server" and never shown as working.
+
+On a slow link, a browser terminal shows what you type at once and corrects it when the server answers (Settings, Engines, Terminal and shells: Auto, Always or Off).
+
 The browser app can be installed, and it sends push notifications. On a phone you can read a session, start a run and answer a request. With conversations turned on, the phone has three tabs: Needs you, Chats and Projects.
 
 <FeatureStatus id="server.installable-client" />
@@ -114,7 +124,7 @@ The browser app can be installed, and it sends push notifications. On a phone yo
 
 ## Updates and health
 
-An admin sees when a new server release is available, and can start the update from the browser. Nothing installs itself. **Settings, About** also shows the server's memory, disk and load to admins.
+An admin sees when a new server release is available, and can start the update from the browser. Nothing installs itself. **Check now**, in Settings, About, looks for a release at once. **Settings, About** also shows the server's memory, disk and load to admins.
 
 <FeatureStatus id="server.updates" />
 <FeatureStatus id="server.health" />
@@ -124,6 +134,29 @@ An admin sees when a new server release is available, and can start the update f
 Everything lives under `/opt/ikenga/data`. On a multi-user server, `operator/secrets-kek` protects every member's stored secrets. If you lose it you lose those secrets, so keep a copy somewhere other than your data backups. `ikenga-server secrets rotate-kek` rotates it.
 
 Each account can export its own data as a backup file from the browser, and import one to put it back.
+
+## The provisioning script
+
+`scripts/server/provision.sh` in the ikenga repository sets a host up from a profile file, and you can run it again whenever the profile changes. The example profiles are in `scripts/server/profiles/`. Beyond installing and upgrading the server, it can set up:
+
+- **The update units**, which the browser's update button and **Check now** need (`install-update-units`).
+- **Agent tool updates**: a daily timer that keeps `claude`, `codex`, `opencode` and `pi` current.
+- **Shared projects**: one read-only copy of each project on the host, and a clone of it for each account on that account's own branch (`sync-accounts`).
+- **Scoped secrets**: one root-only file that hands each account only the secrets it may have.
+- **Swap**, for small hosts.
+- **SSH tunnels** as locked-down systemd units, with a pinned host key for each.
+- **Postgres backups** to a storage bucket, on a timer, with each dump verified.
+- **Add-ons**: your own root-owned scripts, run after a provision or an update.
+
+An upgrade keeps the previous server and puts it back if the new one fails its health check. It refuses to install an older version over a newer one unless you pass `--allow-downgrade`.
+
+## Hosts without systemd
+
+In a container, run `ikenga-server supervise -- <server flags>` as the entrypoint. The server becomes its child and is started again whenever it exits, and agent runs that were detached survive a server restart. Stopping the whole container still ends every run inside it. Multi-user mode in a container needs root and the capabilities the systemd unit grants.
+
+## A forgotten app lock
+
+On a server the app lock belongs to your account, so it covers every browser and device you use, and the server enforces it: while an account is locked, its terminals pause and show nothing. Only someone who can sign in to the server as its administrator can take a forgotten lock off. The steps are in [Forgotten app lock](https://github.com/ikenga-hq/ikenga/blob/main/docs/forgotten-app-lock.md).
 
 ## More
 
