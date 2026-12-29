@@ -15,7 +15,6 @@ interface Crop {
 interface Entry {
 	id: string;
 	title: string;
-	tag: string;
 	caption: string;
 	source: { dark: string; light?: string; width: number; height: number };
 	crop: Crop;
@@ -43,7 +42,7 @@ const multi = variants.length > 1;
 ---
 
 <figure class={`plate ${cls}`.trim()} id={`slot-${entry.id}`}>
-	<div class="plate-bar"><span class="t">{entry.title}</span><span class="tag">{entry.tag}</span></div>
+	<div class="plate-bar"><span class="t">{entry.title}</span></div>
 	<div class="crop">
 		{
 			variants.map((v) => (

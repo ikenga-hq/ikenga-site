@@ -12,7 +12,7 @@
  *   node scripts/home-renders.mjs --check          verify every output file exists (no sources needed)
  *
  * Swapping a design render for a live capture: put the capture in the source folder, edit its entry
- * in home-renders.json (file name, width, height, crop, tag, alt) and run this script again.
+ * in home-renders.json (file name, width, height, crop, alt) and run this script again.
  */
 
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';

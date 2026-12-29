@@ -486,16 +486,6 @@ h2 {
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
-.plate-bar .tag {
-	margin-left: auto;
-	flex: none;
-	font: 500 var(--text-micro) / 1 var(--font-body);
-	letter-spacing: 0.04em;
-	color: var(--fg);
-	border: 1px solid var(--chip-carve);
-	border-radius: var(--radius-pill);
-	padding: var(--space-1) var(--space-2);
-}
 .plate figcaption {
 	padding: var(--space-3) var(--space-4);
 	font-size: var(--text-body-sm);
